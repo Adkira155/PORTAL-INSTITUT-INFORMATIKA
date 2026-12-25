@@ -15,8 +15,8 @@
                 <a href="{{ url('/') }}" class="inline-flex items-center min-h-touch-min px-3 py-2 rounded text-on-surface-muted hover:text-primary font-label text-label-md">Beranda</a>
                 <a href="{{ url('/#sambutan') }}" class="inline-flex items-center min-h-touch-min px-3 py-2 rounded text-on-surface-muted hover:text-primary font-label text-label-md">Profil</a>
                 <a href="{{ route('proyek.index') }}" class="inline-flex items-center min-h-touch-min px-3 py-2 rounded text-on-surface-muted hover:text-primary font-label text-label-md">Galeri Proyek</a>
-                <a href="{{ url('/berita') }}" class="inline-flex items-center min-h-touch-min px-3 py-2 rounded text-on-surface-muted hover:text-primary font-label text-label-md">Berita</a>
-                <a href="{{ url('/pengumuman') }}" class="inline-flex items-center min-h-touch-min px-3 py-2 rounded text-on-surface-muted hover:text-primary font-label text-label-md">Pengumuman</a>
+                <a href="{{ route('berita.index') }}" class="inline-flex items-center min-h-touch-min px-3 py-2 rounded text-on-surface-muted hover:text-primary font-label text-label-md">Berita</a>
+                <a href="{{ route('pengumuman.index') }}" class="inline-flex items-center min-h-touch-min px-3 py-2 rounded text-on-surface-muted hover:text-primary font-label text-label-md">Pengumuman</a>
             </nav>
         </div>
 

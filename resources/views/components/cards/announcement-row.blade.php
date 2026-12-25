@@ -1,6 +1,6 @@
 @props(['announcement'])
 
-<a href="{{ url('/pengumuman/' . $announcement['slug']) }}" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-6 hover:bg-surface transition-colors duration-state-change">
+<a href="{{ route('pengumuman.show', $announcement['slug']) }}" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-6 hover:bg-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset">
     <div class="flex flex-col sm:flex-row sm:items-center gap-3">
         @if (! empty($announcement['is_important']))
             <span class="inline-flex items-center self-start px-3 py-1 rounded-full bg-accent text-on-accent font-label text-label-sm">Penting</span>

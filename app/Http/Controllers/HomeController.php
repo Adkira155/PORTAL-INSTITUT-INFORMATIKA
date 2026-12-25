@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Data\AnnouncementData;
+use App\Data\NewsData;
 use App\Data\ProjectData;
 use Illuminate\View\View;
 
@@ -73,75 +75,8 @@ class HomeController extends Controller
         ];
 
         $projects = array_slice(ProjectData::published(), 0, 6);
-
-        $news = [
-            [
-                'id' => 1,
-                'user_id' => 1,
-                'title' => 'Simposium Nasional Kecerdasan Buatan 2026',
-                'slug' => 'simposium-nasional-kecerdasan-buatan-2026',
-                'excerpt' => 'Forum peneliti membahas penerapan model bahasa lokal dan tata kelola data sektor publik.',
-                'content' => 'Institut Informatika menyelenggarakan Simposium Nasional Kecerdasan Buatan 2026 yang mempertemukan peneliti, dosen, dan praktisi industri untuk membahas penerapan model bahasa lokal serta tata kelola data sektor publik.',
-                'image_path' => 'images/berita-simposium.png',
-                'status' => 'published',
-                'published_at' => '2026-12-20',
-            ],
-            [
-                'id' => 2,
-                'user_id' => 1,
-                'title' => 'Tim Mahasiswa Raih Juara I Keamanan Siber',
-                'slug' => 'tim-mahasiswa-raih-juara-i-keamanan-siber',
-                'excerpt' => 'Tiga mahasiswa Teknik Informatika menjuarai kompetisi pertahanan jaringan tingkat nasional.',
-                'content' => 'Tiga mahasiswa Teknik Informatika berhasil meraih juara pertama pada kompetisi pertahanan jaringan tingkat nasional setelah melalui babak penyisihan dan final selama tiga hari.',
-                'image_path' => 'images/fasilitas-pusat-data.png',
-                'status' => 'published',
-                'published_at' => '2026-12-14',
-            ],
-            [
-                'id' => 3,
-                'user_id' => 1,
-                'title' => 'Peresmian Inkubator Teknologi Bersama Mitra',
-                'slug' => 'peresmian-inkubator-teknologi-bersama-mitra',
-                'excerpt' => 'Fasilitas baru mendampingi tim tugas akhir untuk menguji prototipe langsung ke pengguna.',
-                'content' => 'Fasilitas inkubator teknologi baru diresmikan bersama mitra industri untuk mendampingi tim tugas akhir menguji prototipe langsung kepada pengguna dan calon mitra.',
-                'image_path' => 'images/fasilitas-inkubator.png',
-                'status' => 'published',
-                'published_at' => '2026-12-08',
-            ],
-        ];
-
-        $announcements = [
-            [
-                'id' => 1,
-                'user_id' => 1,
-                'title' => 'Pembukaan Pendaftaran Mahasiswa Baru Gelombang I Tahun Akademik 2027/2028',
-                'slug' => 'pembukaan-pendaftaran-mahasiswa-baru-gelombang-i-2027-2028',
-                'content' => 'Pendaftaran mahasiswa baru gelombang I tahun akademik 2027/2028 dibuka mulai 24 Desember 2026 melalui portal penerimaan mahasiswa baru Institut Informatika.',
-                'status' => 'published',
-                'published_at' => '2026-12-24',
-                'is_important' => true,
-            ],
-            [
-                'id' => 2,
-                'user_id' => 1,
-                'title' => 'Jadwal Ujian Akhir Semester Gasal 2026/2027 dan Unduh Kartu Ujian',
-                'slug' => 'jadwal-ujian-akhir-semester-gasal-2026-2027',
-                'content' => 'Jadwal Ujian Akhir Semester Gasal 2026/2027 dapat dilihat pada portal akademik. Mahasiswa diimbau mengunduh kartu ujian sebelum ujian pertama dimulai.',
-                'status' => 'published',
-                'published_at' => '2026-12-18',
-                'is_important' => false,
-            ],
-            [
-                'id' => 3,
-                'user_id' => 1,
-                'title' => 'Batas Akhir Pengumpulan Proposal Tugas Akhir Semester Genap',
-                'slug' => 'batas-akhir-pengumpulan-proposal-tugas-akhir-semester-genap',
-                'content' => 'Pengumpulan proposal tugas akhir semester genap paling lambat 10 Desember 2026 melalui dosen pembimbing masing-masing.',
-                'status' => 'published',
-                'published_at' => '2026-12-10',
-                'is_important' => false,
-            ],
-        ];
+        $news = array_slice(NewsData::published(), 0, 3);
+        $announcements = array_slice(AnnouncementData::published(), 0, 3);
 
         return view('public.home', [
             'siteProfile' => $siteProfile,

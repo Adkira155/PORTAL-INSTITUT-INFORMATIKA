@@ -1,9 +1,14 @@
-@props(['paginator'])
+@props([
+    'paginator',
+    'label' => 'proyek',
+    'navigationLabel' => 'Paginasi galeri proyek',
+    'id' => 'pagination-bar',
+])
 
 @if ($paginator->total() > 0)
-    <nav id="pagination-bar" aria-label="Paginasi galeri proyek" class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-outline-subtle">
+    <nav id="{{ $id }}" aria-label="{{ $navigationLabel }}" class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-outline-subtle">
         <p class="font-body text-body-sm text-on-surface-muted tabular-nums">
-            Menampilkan {{ $paginator->firstItem() }}–{{ $paginator->lastItem() }} dari {{ $paginator->total() }} proyek
+            Menampilkan {{ $paginator->firstItem() }}–{{ $paginator->lastItem() }} dari {{ $paginator->total() }} {{ $label }}
         </p>
 
         <div class="flex flex-wrap items-center gap-2">
