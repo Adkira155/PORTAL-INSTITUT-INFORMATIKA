@@ -1,0 +1,302 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Proyek — Institut Informatika</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E3A8A',
+        'primary-hover': '#05297A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF0FF',
+        'on-primary-container': '#05297A',
+        'accent': '#F59E0B',
+        'on-accent': '#0F172A',
+        'accent-container': '#FFEEDE',
+        'on-accent-container': '#472A00',
+        'surface': '#F8FAFC',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#EEF0FF',
+        'on-surface': '#0F172A',
+        'on-surface-muted': '#3F465C',
+        'outline': '#CBD5E1',
+        'outline-subtle': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '72px',
+        'touch-min': '44px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Header Publik (Sama di semua halaman) -->
+  <header class="sticky top-0 z-40 bg-surface-card border-b border-outline-subtle">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-[72px] gap-4">
+        <a href="../beranda/Beranda.html" class="inline-flex items-center gap-2.5 min-h-touch-min focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary font-headline text-title-md" aria-hidden="true">II</span>
+          <span class="font-headline text-title-lg text-on-surface tracking-tight" data-design-text-token="title-lg">Institut Informatika</span>
+        </a>
+
+        <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-1">
+          <a href="../beranda/Beranda.html" class="inline-flex items-center min-h-touch-min px-3.5 py-2 rounded text-on-surface-muted hover:text-primary hover:bg-primary-container transition-colors duration-state-change ease-state-change font-label text-label-lg" data-design-text-token="label-lg">Beranda</a>
+          <a href="../beranda/Beranda.html#sambutan" class="inline-flex items-center min-h-touch-min px-3.5 py-2 rounded text-on-surface-muted hover:text-primary hover:bg-primary-container transition-colors duration-state-change ease-state-change font-label text-label-lg" data-design-text-token="label-lg">Profil</a>
+          <a href="../galeri-proyek/GaleriProyek.html" aria-current="page" class="inline-flex items-center min-h-touch-min px-3.5 py-2 rounded bg-primary-container text-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Galeri Proyek</a>
+          <a href="../beranda/Beranda.html#berita-terbaru" class="inline-flex items-center min-h-touch-min px-3.5 py-2 rounded text-on-surface-muted hover:text-primary hover:bg-primary-container transition-colors duration-state-change ease-state-change font-label text-label-lg" data-design-text-token="label-lg">Berita</a>
+          <a href="../beranda/Beranda.html#pengumuman" class="inline-flex items-center min-h-touch-min px-3.5 py-2 rounded text-on-surface-muted hover:text-primary hover:bg-primary-container transition-colors duration-state-change ease-state-change font-label text-label-lg" data-design-text-token="label-lg">Pengumuman</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="hidden md:inline-flex items-center justify-center min-h-touch-min px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Masuk</span>
+          </button>
+
+          <!-- COMPONENT: button-icon -->
+          <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden inline-flex items-center justify-center min-h-touch-min min-w-[44px] p-2 rounded bg-surface-card text-on-surface border border-outline-subtle hover:bg-primary-container hover:text-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span id="menu-icon-open" class="material-symbols-outlined text-[24px]" aria-hidden="true">menu</span>
+            <span id="menu-icon-close" class="material-symbols-outlined text-[24px] hidden" aria-hidden="true">close</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Mobile -->
+      <div id="mobile-menu" class="md:hidden hidden border-t border-outline-subtle py-3" aria-label="Navigasi seluler">
+        <nav class="flex flex-col gap-1">
+          <a href="../beranda/Beranda.html" class="inline-flex items-center min-h-touch-min px-3 py-2.5 rounded text-on-surface-muted hover:text-primary hover:bg-primary-container font-label text-label-lg" data-design-text-token="label-lg">Beranda</a>
+          <a href="../beranda/Beranda.html#sambutan" class="inline-flex items-center min-h-touch-min px-3 py-2.5 rounded text-on-surface-muted hover:text-primary hover:bg-primary-container font-label text-label-lg" data-design-text-token="label-lg">Profil</a>
+          <a href="../galeri-proyek/GaleriProyek.html" aria-current="page" class="inline-flex items-center min-h-touch-min px-3 py-2.5 rounded bg-primary-container text-on-primary-container font-label text-label-lg" data-design-text-token="label-lg">Galeri Proyek</a>
+          <a href="../beranda/Beranda.html#berita-terbaru" class="inline-flex items-center min-h-touch-min px-3 py-2.5 rounded text-on-surface-muted hover:text-primary hover:bg-primary-container font-label text-label-lg" data-design-text-token="label-lg">Berita</a>
+          <a href="../beranda/Beranda.html#pengumuman" class="inline-flex items-center min-h-touch-min px-3 py-2.5 rounded text-on-surface-muted hover:text-primary hover:bg-primary-container font-label text-label-lg" data-design-text-token="label-lg">Pengumuman</a>
+          <div class="pt-2 mt-1 border-t border-outline-subtle">
+            <button type="button" class="w-full inline-flex items-center justify-center min-h-touch-min px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change font-label text-label-lg" data-design-text-token="label-lg">
+              Masuk
+            </button>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Konten Utama -->
+  <main class="flex-1 py-8 lg:py-12">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-6">
+
+      <!-- Tautan Kembali ke Galeri -->
+      <div>
+        <a href="../galeri-proyek/GaleriProyek.html" class="inline-flex items-center gap-2 min-h-touch-min px-3 py-2 -ml-3 rounded text-primary hover:bg-primary-container transition-colors duration-state-change font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          <span>Kembali ke Galeri</span>
+        </a>
+      </div>
+
+      <!-- Judul Proyek -->
+      <h1 class="font-headline text-display-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+        Pemantauan Lalu Lintas Cerdas Berbasis Visi Komputer
+      </h1>
+
+      <!-- Gambar Besar -->
+      <div class="w-full rounded-md overflow-hidden border border-outline-subtle shadow-[0_1px_3px_rgba(15,23,42,0.06),0_4px_12px_rgba(15,23,42,0.04)] bg-surface-subtle">
+        <img src="images/image_1.png" alt="Prototipe sistem pemantauan lalu lintas cerdas berbasis visi komputer" class="w-full aspect-video max-h-[480px] object-cover">
+      </div>
+
+      <!-- Grid Konten: Mobile (Panel di atas Deskripsi), Desktop (Deskripsi kiri 8 kol, Panel kanan 4 kol) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pt-2">
+
+        <!-- Panel Info (DOM pertama agar di mobile tampil di atas deskripsi, di desktop pindah ke kanan via lg:order-2) -->
+        <aside aria-label="Informasi proyek" class="lg:col-span-4 lg:order-2 bg-surface-card border border-outline-subtle rounded-md p-6 shadow-[0_1px_3px_rgba(15,23,42,0.06),0_4px_12px_rgba(15,23,42,0.04)] flex flex-col gap-5">
+          <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Informasi Proyek</h2>
+
+          <dl class="flex flex-col gap-4 divide-y divide-outline-subtle">
+            <div class="flex flex-col gap-1">
+              <dt class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Nama Mahasiswa</dt>
+              <dd class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Raka Pratama</dd>
+            </div>
+
+            <div class="pt-4 flex flex-col gap-1">
+              <dt class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">NIM</dt>
+              <dd class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">2201020048</dd>
+            </div>
+
+            <div class="pt-4 flex flex-col gap-1">
+              <dt class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Tahun</dt>
+              <dd class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">2026</dd>
+            </div>
+
+            <div class="pt-4 flex flex-col gap-2">
+              <dt class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Tag</dt>
+              <dd class="flex flex-wrap gap-2">
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">AI</span>
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">IoT</span>
+              </dd>
+            </div>
+          </dl>
+        </aside>
+
+        <!-- Deskripsi & Tombol Aksi (DOM kedua, di desktop di kiri via lg:order-1) -->
+        <div class="lg:col-span-8 lg:order-1 flex flex-col gap-6">
+          <div class="bg-surface-card border border-outline-subtle rounded-md p-6 md:p-8 shadow-[0_1px_3px_rgba(15,23,42,0.06),0_4px_12px_rgba(15,23,42,0.04)] flex flex-col gap-5">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Deskripsi Proyek</h2>
+
+            <div class="flex flex-col gap-4 max-w-prose">
+              <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+                Sistem Pemantauan Lalu Lintas Cerdas dikembangkan untuk membantu dinas perhubungan kota memetakan kepadatan kendaraan di persimpangan utama secara waktu nyata. Perangkat ini menggabungkan kamera resolusi standar dengan unit pemrosesan tepi (edge computing) berdaya rendah sehingga analisis video dilakukan langsung di lokasi tanpa mengirim rekaman mentah ke peladen pusat.
+              </p>
+              <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+                Model deteksi objek dilatih menggunakan lebih dari 18.000 citra jalan raya Indonesia yang mencakup kendaraan roda dua, mobil pribadi, angkutan umum, dan pejalan kaki dalam berbagai kondisi pencahayaan. Hasil klasifikasi kemudian diringkas menjadi data agregat volume lalu lintas dan dikirimkan melalui protokol MQTT setiap 15 detik ke dasbor pemantauan.
+              </p>
+              <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+                Pada pengujian lapangan di tiga persimpangan Kota Bandung selama empat minggu, sistem mencatat tingkat akurasi penghitungan sebesar 93,4% dengan latensi rata-rata di bawah 120 milidetik per frame. Data historis yang terkumpul juga digunakan untuk menyimulasikan penyesuaian durasi lampu lalu lintas pada jam sibuk pagi dan sore hari.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-outline-subtle">
+              <!-- COMPONENT: button-with-icon -->
+              <a href="#demo-proyek" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 min-h-touch-min px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Buka Demo</span>
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">open_in_new</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="#repositori-proyek" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 min-h-touch-min px-5 py-2.5 rounded bg-surface-card text-primary border border-primary hover:bg-primary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">code</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Lihat Repositori</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer Sederhana (Sama di semua halaman) -->
+  <footer class="bg-surface-card border-t border-outline-subtle mt-auto">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        <div class="md:col-span-6 flex flex-col gap-2">
+          <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Institut Informatika</span>
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+            Jl. Teknologi Raya No. 88, Bandung 40132, Jawa Barat, Indonesia
+          </p>
+          <p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">
+            Telp: (022) 555-0192 • Email: info@institutinformatika.ac.id
+          </p>
+        </div>
+
+        <nav aria-label="Tautan footer" class="md:col-span-6 flex flex-wrap md:justify-end gap-x-2 gap-y-1">
+          <a href="../beranda/Beranda.html" class="inline-flex items-center min-h-touch-min px-3 py-2 rounded text-on-surface-muted hover:text-primary font-label text-label-md" data-design-text-token="label-md">Beranda</a>
+          <a href="../beranda/Beranda.html#sambutan" class="inline-flex items-center min-h-touch-min px-3 py-2 rounded text-on-surface-muted hover:text-primary font-label text-label-md" data-design-text-token="label-md">Profil</a>
+          <a href="../galeri-proyek/GaleriProyek.html" class="inline-flex items-center min-h-touch-min px-3 py-2 rounded text-on-surface-muted hover:text-primary font-label text-label-md" data-design-text-token="label-md">Galeri Proyek</a>
+          <a href="../beranda/Beranda.html#berita-terbaru" class="inline-flex items-center min-h-touch-min px-3 py-2 rounded text-on-surface-muted hover:text-primary font-label text-label-md" data-design-text-token="label-md">Berita</a>
+          <a href="../beranda/Beranda.html#pengumuman" class="inline-flex items-center min-h-touch-min px-3 py-2 rounded text-on-surface-muted hover:text-primary font-label text-label-md" data-design-text-token="label-md">Pengumuman</a>
+        </nav>
+      </div>
+
+      <div class="pt-6 mt-6 border-t border-outline-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+          © 2026 Institut Informatika. Seluruh hak cipta dilindungi.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggleBtn = document.getElementById('mobile-menu-toggle');
+      var mobileMenu = document.getElementById('mobile-menu');
+      var iconOpen = document.getElementById('menu-icon-open');
+      var iconClose = document.getElementById('menu-icon-close');
+      if (!toggleBtn || !mobileMenu) return;
+      toggleBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden', !isHidden);
+        toggleBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        toggleBtn.setAttribute('aria-label', isHidden ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+        if (iconOpen && iconClose) {
+          iconOpen.classList.toggle('hidden', isHidden);
+          iconClose.classList.toggle('hidden', !isHidden);
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

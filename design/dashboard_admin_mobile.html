@@ -1,0 +1,371 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin — Institut Informatika</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E3A8A',
+        'primary-hover': '#05297A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF0FF',
+        'on-primary-container': '#05297A',
+        'accent': '#F59E0B',
+        'on-accent': '#0F172A',
+        'accent-container': '#FFEEDE',
+        'on-accent-container': '#472A00',
+        'surface': '#F8FAFC',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#EEF0FF',
+        'on-surface': '#0F172A',
+        'on-surface-muted': '#3F465C',
+        'outline': '#CBD5E1',
+        'outline-subtle': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '72px',
+        'touch-min': '44px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Drawer Backdrop (Mobile) -->
+  <div id="drawer-backdrop" class="fixed inset-0 z-40 bg-on-surface/40 hidden lg:hidden" aria-hidden="true"></div>
+
+  <!-- Sidebar (Drawer di Mobile, Tetap di Desktop) -->
+  <aside id="admin-drawer" aria-label="Menu navigasi admin" class="fixed inset-y-0 left-0 z-50 w-[272px] max-w-[85vw] bg-surface-card border-r border-outline-subtle flex flex-col -translate-x-full transition-transform duration-surface-enter ease-surface-enter lg:static lg:translate-x-0 lg:w-64 lg:shrink-0">
+    <div class="h-16 px-4 border-b border-outline-subtle flex items-center justify-between gap-2 shrink-0">
+      <a href="../beranda/Beranda.html" class="inline-flex items-center gap-2.5 min-h-touch-min focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary font-headline text-label-lg" aria-hidden="true">II</span>
+        <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Institut Informatika</span>
+      </a>
+      <button id="drawer-close" type="button" aria-label="Tutup menu admin" class="lg:hidden inline-flex items-center justify-center min-h-touch-min min-w-[44px] p-2 rounded text-on-surface hover:bg-primary-container hover:text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto p-3 flex flex-col gap-1">
+      <a href="#dashboard" aria-current="page" class="inline-flex items-center gap-3 min-h-touch-min px-3.5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+        <span>Dashboard</span>
+      </a>
+      <a href="#berita" class="inline-flex items-center gap-3 min-h-touch-min px-3.5 py-2.5 rounded text-on-surface-muted hover:bg-primary-container hover:text-primary font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">article</span>
+        <span>Berita</span>
+      </a>
+      <a href="#pengumuman" class="inline-flex items-center gap-3 min-h-touch-min px-3.5 py-2.5 rounded text-on-surface-muted hover:bg-primary-container hover:text-primary font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">campaign</span>
+        <span>Pengumuman</span>
+      </a>
+      <a href="#portofolio" class="inline-flex items-center gap-3 min-h-touch-min px-3.5 py-2.5 rounded text-on-surface-muted hover:bg-primary-container hover:text-primary font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_special</span>
+        <span>Portofolio Proyek</span>
+      </a>
+      <a href="#tag" class="inline-flex items-center gap-3 min-h-touch-min px-3.5 py-2.5 rounded text-on-surface-muted hover:bg-primary-container hover:text-primary font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">sell</span>
+        <span>Tag</span>
+      </a>
+      <a href="#program-studi" class="inline-flex items-center gap-3 min-h-touch-min px-3.5 py-2.5 rounded text-on-surface-muted hover:bg-primary-container hover:text-primary font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+        <span>Program Studi</span>
+      </a>
+      <a href="#fasilitas" class="inline-flex items-center gap-3 min-h-touch-min px-3.5 py-2.5 rounded text-on-surface-muted hover:bg-primary-container hover:text-primary font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">apartment</span>
+        <span>Fasilitas</span>
+      </a>
+      <a href="#profil-institut" class="inline-flex items-center gap-3 min-h-touch-min px-3.5 py-2.5 rounded text-on-surface-muted hover:bg-primary-container hover:text-primary font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance</span>
+        <span>Profil Institut</span>
+      </a>
+      <a href="#pengguna" class="inline-flex items-center gap-3 min-h-touch-min px-3.5 py-2.5 rounded text-on-surface-muted hover:bg-primary-container hover:text-primary font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+        <span>Pengguna</span>
+      </a>
+    </nav>
+
+    <div class="p-3 border-t border-outline-subtle">
+      <a href="../beranda/Beranda.html" class="inline-flex items-center gap-3 w-full min-h-touch-min px-3.5 py-2.5 rounded text-error hover:bg-accent-container font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+        <span>Keluar</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Area Utama (min-w-0 mencegah overflow halaman) -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- Topbar Mobile -->
+    <header class="sticky top-0 z-30 bg-surface-card border-b border-outline-subtle">
+      <div class="h-16 px-4 sm:px-6 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <!-- COMPONENT: button-icon -->
+          <button id="drawer-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Buka menu admin" aria-expanded="false" aria-controls="admin-drawer" class="lg:hidden inline-flex items-center justify-center min-h-touch-min min-w-[44px] p-2 rounded bg-surface-card text-on-surface border border-outline-subtle hover:bg-primary-container hover:text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">menu</span>
+          </button>
+          <span class="font-headline text-title-md text-on-surface truncate" data-design-text-token="title-md">Panel Admin</span>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary-container text-on-primary-container font-label text-label-md" aria-label="Admin Kampus">AD</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Konten Dashboard -->
+    <main id="dashboard" class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 flex flex-col gap-6">
+
+      <!-- Judul & Tombol Tambah Proyek -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-md md:text-headline-lg text-on-surface" data-design-text-token="headline-md">Dashboard Admin</h1>
+          <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Ringkasan konten akademik dan portofolio proyek mahasiswa.</p>
+        </div>
+
+        <!-- COMPONENT: button-with-icon -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 min-h-touch-min px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 self-start sm:self-auto">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Tambah Proyek</span>
+        </button>
+      </div>
+
+      <!-- 4 Kartu Statistik -->
+      <section aria-label="Statistik ringkas" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <article class="bg-surface-card border border-outline-subtle rounded-md p-4 shadow-[0_1px_3px_rgba(15,23,42,0.06),0_4px_12px_rgba(15,23,42,0.04)] flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Proyek</span>
+          <span class="font-headline text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">128</span>
+        </article>
+
+        <article class="bg-surface-card border border-outline-subtle rounded-md p-4 shadow-[0_1px_3px_rgba(15,23,42,0.06),0_4px_12px_rgba(15,23,42,0.04)] flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Berita</span>
+          <span class="font-headline text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">42</span>
+        </article>
+
+        <article class="bg-surface-card border border-outline-subtle rounded-md p-4 shadow-[0_1px_3px_rgba(15,23,42,0.06),0_4px_12px_rgba(15,23,42,0.04)] flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Pengumuman</span>
+          <span class="font-headline text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">16</span>
+        </article>
+
+        <article class="bg-surface-card border border-outline-subtle rounded-md p-4 shadow-[0_1px_3px_rgba(15,23,42,0.06),0_4px_12px_rgba(15,23,42,0.04)] flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Tag</span>
+          <span class="font-headline text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">12</span>
+        </article>
+      </section>
+
+      <!-- Tabel Proyek Terbaru (Scroll horizontal hanya di dalam kartu) -->
+      <section aria-label="Tabel proyek terbaru" class="min-w-0 bg-surface-card border border-outline-subtle rounded-md shadow-[0_1px_3px_rgba(15,23,42,0.06),0_4px_12px_rgba(15,23,42,0.04)] overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-outline-subtle flex items-center justify-between gap-2">
+          <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Proyek Terbaru</h2>
+          <span class="lg:hidden font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Geser ke samping</span>
+        </div>
+
+        <div class="w-full overflow-x-auto">
+          <table class="w-full min-w-[680px] text-left border-collapse">
+            <thead>
+              <tr class="bg-surface border-b border-outline-subtle">
+                <th scope="col" class="py-3.5 px-4 font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Judul</th>
+                <th scope="col" class="py-3.5 px-4 font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Mahasiswa</th>
+                <th scope="col" class="py-3.5 px-4 font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Tag</th>
+                <th scope="col" class="py-3.5 px-4 font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Status</th>
+                <th scope="col" class="py-3.5 px-4 font-label text-label-md text-on-surface-muted text-right" data-design-text-token="label-md">Aksi</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-subtle">
+              <tr class="hover:bg-surface transition-colors">
+                <td class="py-3.5 px-4 font-title text-title-md text-on-surface" data-design-text-token="title-md">Pemantauan Lalu Lintas Cerdas</td>
+                <td class="py-3.5 px-4 font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Raka Pratama</td>
+                <td class="py-3.5 px-4">
+                  <span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">AI</span>
+                </td>
+                <td class="py-3.5 px-4">
+                  <span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Terbit</span>
+                </td>
+                <td class="py-3.5 px-4">
+                  <div class="flex items-center justify-end gap-2">
+                    <button type="button" class="inline-flex items-center justify-center min-h-touch-min px-3 py-2 rounded text-primary hover:bg-primary-container font-label text-label-md transition-colors" data-design-text-token="label-md">Ubah</button>
+                    <button type="button" class="inline-flex items-center justify-center min-h-touch-min px-3 py-2 rounded text-error hover:bg-accent-container font-label text-label-md transition-colors" data-design-text-token="label-md">Hapus</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-surface transition-colors">
+                <td class="py-3.5 px-4 font-title text-title-md text-on-surface" data-design-text-token="title-md">Deteksi Hama Lahan Padi</td>
+                <td class="py-3.5 px-4 font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Siti Rahmawati</td>
+                <td class="py-3.5 px-4">
+                  <span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">IoT</span>
+                </td>
+                <td class="py-3.5 px-4">
+                  <span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Terbit</span>
+                </td>
+                <td class="py-3.5 px-4">
+                  <div class="flex items-center justify-end gap-2">
+                    <button type="button" class="inline-flex items-center justify-center min-h-touch-min px-3 py-2 rounded text-primary hover:bg-primary-container font-label text-label-md transition-colors" data-design-text-token="label-md">Ubah</button>
+                    <button type="button" class="inline-flex items-center justify-center min-h-touch-min px-3 py-2 rounded text-error hover:bg-accent-container font-label text-label-md transition-colors" data-design-text-token="label-md">Hapus</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-surface transition-colors">
+                <td class="py-3.5 px-4 font-title text-title-md text-on-surface" data-design-text-token="title-md">Penerjemah Bahasa Isyarat</td>
+                <td class="py-3.5 px-4 font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Nadia Kusuma</td>
+                <td class="py-3.5 px-4">
+                  <span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Mobile</span>
+                </td>
+                <td class="py-3.5 px-4">
+                  <span class="inline-flex items-center px-3 py-1 rounded-full bg-accent text-on-accent font-label text-label-sm" data-design-text-token="label-sm">Menunggu</span>
+                </td>
+                <td class="py-3.5 px-4">
+                  <div class="flex items-center justify-end gap-2">
+                    <button type="button" class="inline-flex items-center justify-center min-h-touch-min px-3 py-2 rounded text-primary hover:bg-primary-container font-label text-label-md transition-colors" data-design-text-token="label-md">Ubah</button>
+                    <button type="button" class="inline-flex items-center justify-center min-h-touch-min px-3 py-2 rounded text-error hover:bg-accent-container font-label text-label-md transition-colors" data-design-text-token="label-md">Hapus</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-surface transition-colors">
+                <td class="py-3.5 px-4 font-title text-title-md text-on-surface" data-design-text-token="title-md">Sistem Penjadwalan Kuliah</td>
+                <td class="py-3.5 px-4 font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Dimas Santoso</td>
+                <td class="py-3.5 px-4">
+                  <span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Web</span>
+                </td>
+                <td class="py-3.5 px-4">
+                  <span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Terbit</span>
+                </td>
+                <td class="py-3.5 px-4">
+                  <div class="flex items-center justify-end gap-2">
+                    <button type="button" class="inline-flex items-center justify-center min-h-touch-min px-3 py-2 rounded text-primary hover:bg-primary-container font-label text-label-md transition-colors" data-design-text-token="label-md">Ubah</button>
+                    <button type="button" class="inline-flex items-center justify-center min-h-touch-min px-3 py-2 rounded text-error hover:bg-accent-container font-label text-label-md transition-colors" data-design-text-token="label-md">Hapus</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-surface transition-colors">
+                <td class="py-3.5 px-4 font-title text-title-md text-on-surface" data-design-text-token="title-md">Peta Risiko Banjir</td>
+                <td class="py-3.5 px-4 font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Aulia Putri</td>
+                <td class="py-3.5 px-4">
+                  <span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Data</span>
+                </td>
+                <td class="py-3.5 px-4">
+                  <span class="inline-flex items-center px-3 py-1 rounded-full bg-accent text-on-accent font-label text-label-sm" data-design-text-token="label-sm">Menunggu</span>
+                </td>
+                <td class="py-3.5 px-4">
+                  <div class="flex items-center justify-end gap-2">
+                    <button type="button" class="inline-flex items-center justify-center min-h-touch-min px-3 py-2 rounded text-primary hover:bg-primary-container font-label text-label-md transition-colors" data-design-text-token="label-md">Ubah</button>
+                    <button type="button" class="inline-flex items-center justify-center min-h-touch-min px-3 py-2 rounded text-error hover:bg-accent-container font-label text-label-md transition-colors" data-design-text-token="label-md">Hapus</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var toggleBtn = document.getElementById('drawer-toggle');
+      var closeBtn = document.getElementById('drawer-close');
+      var drawer = document.getElementById('admin-drawer');
+      var backdrop = document.getElementById('drawer-backdrop');
+      if (!toggleBtn || !drawer || !backdrop) return;
+
+      function openDrawer() {
+        drawer.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+        toggleBtn.setAttribute('aria-expanded', 'true');
+      }
+
+      function closeDrawer() {
+        drawer.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      toggleBtn.addEventListener('click', openDrawer);
+      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+      backdrop.addEventListener('click', closeDrawer);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeDrawer();
+      });
+    })();
+  </script>
+
+
+</body></html>

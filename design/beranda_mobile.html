@@ -1,0 +1,579 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda — Institut Informatika</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E3A8A',
+        'primary-hover': '#05297A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF0FF',
+        'on-primary-container': '#05297A',
+        'accent': '#F59E0B',
+        'on-accent': '#0F172A',
+        'accent-container': '#FFEEDE',
+        'on-accent-container': '#472A00',
+        'surface': '#F8FAFC',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#EEF0FF',
+        'on-surface': '#0F172A',
+        'on-surface-muted': '#3F465C',
+        'outline': '#CBD5E1',
+        'outline-subtle': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '72px',
+        'touch-min': '44px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Header Publik -->
+  <header class="sticky top-0 z-40 bg-surface-card border-b border-outline-subtle">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-[72px] gap-4">
+        <!-- Logo Teks -->
+        <a href="#beranda" class="inline-flex items-center gap-2.5 min-h-touch-min focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary font-headline text-title-md" aria-hidden="true">II</span>
+          <span class="font-headline text-title-lg text-on-surface tracking-tight" data-design-text-token="title-lg">Institut Informatika</span>
+        </a>
+
+        <!-- Menu Desktop -->
+        <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-1">
+          <a href="#beranda" aria-current="page" class="inline-flex items-center min-h-touch-min px-3.5 py-2 rounded bg-primary-container text-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Beranda</a>
+          <a href="#sambutan" class="inline-flex items-center min-h-touch-min px-3.5 py-2 rounded text-on-surface-muted hover:text-primary hover:bg-primary-container transition-colors duration-state-change ease-state-change font-label text-label-lg" data-design-text-token="label-lg">Profil</a>
+          <a href="#proyek-terbaru" class="inline-flex items-center min-h-touch-min px-3.5 py-2 rounded text-on-surface-muted hover:text-primary hover:bg-primary-container transition-colors duration-state-change ease-state-change font-label text-label-lg" data-design-text-token="label-lg">Galeri Proyek</a>
+          <a href="#berita-terbaru" class="inline-flex items-center min-h-touch-min px-3.5 py-2 rounded text-on-surface-muted hover:text-primary hover:bg-primary-container transition-colors duration-state-change ease-state-change font-label text-label-lg" data-design-text-token="label-lg">Berita</a>
+          <a href="#pengumuman" class="inline-flex items-center min-h-touch-min px-3.5 py-2 rounded text-on-surface-muted hover:text-primary hover:bg-primary-container transition-colors duration-state-change ease-state-change font-label text-label-lg" data-design-text-token="label-lg">Pengumuman</a>
+        </nav>
+
+        <!-- Aksi Header Desktop & Hamburger Mobile -->
+        <div class="flex items-center gap-2">
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="hidden md:inline-flex items-center justify-center min-h-touch-min px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Masuk</span>
+          </button>
+
+          <!-- COMPONENT: button-icon -->
+          <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden inline-flex items-center justify-center min-h-touch-min min-w-[44px] p-2 rounded bg-surface-card text-on-surface border border-outline-subtle hover:bg-primary-container hover:text-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span id="menu-icon-open" class="material-symbols-outlined text-[24px]" aria-hidden="true">menu</span>
+            <span id="menu-icon-close" class="material-symbols-outlined text-[24px] hidden" aria-hidden="true">close</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Mobile -->
+      <div id="mobile-menu" class="md:hidden hidden border-t border-outline-subtle py-3" aria-label="Navigasi seluler">
+        <nav class="flex flex-col gap-1">
+          <a href="#beranda" aria-current="page" class="inline-flex items-center min-h-touch-min px-3 py-2.5 rounded bg-primary-container text-on-primary-container font-label text-label-lg" data-design-text-token="label-lg">Beranda</a>
+          <a href="#sambutan" class="inline-flex items-center min-h-touch-min px-3 py-2.5 rounded text-on-surface-muted hover:text-primary hover:bg-primary-container font-label text-label-lg" data-design-text-token="label-lg">Profil</a>
+          <a href="#proyek-terbaru" class="inline-flex items-center min-h-touch-min px-3 py-2.5 rounded text-on-surface-muted hover:text-primary hover:bg-primary-container font-label text-label-lg" data-design-text-token="label-lg">Galeri Proyek</a>
+          <a href="#berita-terbaru" class="inline-flex items-center min-h-touch-min px-3 py-2.5 rounded text-on-surface-muted hover:text-primary hover:bg-primary-container font-label text-label-lg" data-design-text-token="label-lg">Berita</a>
+          <a href="#pengumuman" class="inline-flex items-center min-h-touch-min px-3 py-2.5 rounded text-on-surface-muted hover:text-primary hover:bg-primary-container font-label text-label-lg" data-design-text-token="label-lg">Pengumuman</a>
+          <div class="pt-2 mt-1 border-t border-outline-subtle">
+            <button type="button" class="w-full inline-flex items-center justify-center min-h-touch-min px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change font-label text-label-lg" data-design-text-token="label-lg">
+              Masuk
+            </button>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Konten Utama -->
+  <main id="beranda" class="flex-1">
+
+    <!-- 1. Hero -->
+    <section class="bg-surface-card border-b border-outline-subtle">
+      <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-7 flex flex-col gap-6">
+            <div class="flex items-center gap-2.5">
+              <span class="inline-block w-2.5 h-2.5 rounded-full bg-accent" aria-hidden="true"></span>
+              <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Kampus Teknologi di Indonesia</span>
+            </div>
+
+            <!-- COMPONENT: typography-display -->
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+              Institut Informatika
+            </h1>
+
+            <!-- COMPONENT: typography-body -->
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted max-w-prose text-pretty">
+              Mencetak talenta teknologi yang unggul dalam rekayasa perangkat lunak, kecerdasan buatan, dan inovasi digital bagi Indonesia.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <!-- COMPONENT: button-with-icon -->
+              <a href="#proyek-terbaru" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 min-h-touch-min px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Lihat Proyek Mahasiswa</span>
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="rounded-md overflow-hidden border border-outline-subtle shadow-[0_1px_3px_rgba(15,23,42,0.06),0_4px_12px_rgba(15,23,42,0.04)] bg-surface-subtle">
+              <img src="images/image_1.png" alt="Mahasiswa Institut Informatika berkolaborasi di laboratorium inovasi kampus" class="w-full aspect-video object-cover">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Sambutan -->
+    <section id="sambutan" class="py-12 lg:py-16">
+      <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+        <article class="bg-surface-card border border-outline-subtle rounded-md p-6 md:p-8 shadow-[0_1px_3px_rgba(15,23,42,0.06),0_4px_12px_rgba(15,23,42,0.04)]">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center">
+            <div class="md:col-span-4 lg:col-span-3">
+              <div class="rounded-md overflow-hidden border border-outline-subtle bg-surface-subtle aspect-square">
+                <img src="images/image_2.png" alt="Foto Prof. Dr. Hendra Wijaya, Rektor Institut Informatika" class="w-full h-full object-cover">
+              </div>
+            </div>
+            <div class="md:col-span-8 lg:col-span-9 flex flex-col gap-3">
+              <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Sambutan Pimpinan</span>
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Prof. Dr. Hendra Wijaya, M.Kom.</h2>
+              <p class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Rektor Institut Informatika</p>
+              <p class="font-body text-body-md text-on-surface-muted max-w-prose text-pretty" data-design-text-token="body-md">
+                Selamat datang di Institut Informatika. Kami berkomitmen menghadirkan pendidikan komputasi yang memadukan landasan teori yang kuat dengan praktik rekayasa nyata, agar setiap lulusan mampu menjawab tantangan transformasi digital secara beretika dan berdampak.
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Visi dan Misi -->
+    <section id="visi-misi" class="py-12 lg:py-16 bg-surface-card border-y border-outline-subtle">
+      <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+        <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Visi dan Misi</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-outline-subtle rounded-md p-6 shadow-[0_1px_3px_rgba(15,23,42,0.06),0_4px_12px_rgba(15,23,42,0.04)] flex flex-col gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="inline-block w-2 h-2 rounded-full bg-accent" aria-hidden="true"></span>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Visi</h3>
+            </div>
+            <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+              Menjadi perguruan tinggi teknologi informasi rujukan di Indonesia yang unggul dalam riset terapan, inovasi perangkat lunak, dan pengembangan kecerdasan buatan pada tahun 2035.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-outline-subtle rounded-md p-6 shadow-[0_1px_3px_rgba(15,23,42,0.06),0_4px_12px_rgba(15,23,42,0.04)] flex flex-col gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="inline-block w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Misi</h3>
+            </div>
+            <ul class="flex flex-col gap-2 font-body text-body-md text-on-surface-muted list-disc pl-5">
+              <li data-design-text-token="body-md">Menyelenggarakan pendidikan informatika berbasis proyek dan standar industri global.</li>
+              <li data-design-text-token="body-md">Mengembangkan riset komputasi terapan yang memecahkan persoalan masyarakat Indonesia.</li>
+              <li data-design-text-token="body-md">Membangun ekosistem kolaborasi antara mahasiswa, dosen, dan mitra teknologi nasional.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Program Studi (3 Kartu) -->
+    <section id="program-studi" class="py-12 lg:py-16">
+      <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+        <div class="flex flex-col gap-2 max-w-prose">
+          <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Program Studi</h2>
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Tiga program sarjana unggulan yang dirancang untuk kebutuhan industri teknologi modern.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-card border border-outline-subtle rounded-md p-6 shadow-[0_1px_3px_rgba(15,23,42,0.06),0_4px_12px_rgba(15,23,42,0.04)] flex flex-col gap-3">
+            <header class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">S1 • Akreditasi Unggul</span>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Teknik Informatika</h3>
+            </header>
+            <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">Fokus pada rekayasa perangkat lunak, arsitektur sistem terdistribusi, dan keamanan jaringan.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-card border border-outline-subtle rounded-md p-6 shadow-[0_1px_3px_rgba(15,23,42,0.06),0_4px_12px_rgba(15,23,42,0.04)] flex flex-col gap-3">
+            <header class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">S1 • Akreditasi Unggul</span>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Sistem Informasi</h3>
+            </header>
+            <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">Mengintegrasikan tata kelola teknologi informasi, analitik proses bisnis, dan sistem perusahaan.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-card border border-outline-subtle rounded-md p-6 shadow-[0_1px_3px_rgba(15,23,42,0.06),0_4px_12px_rgba(15,23,42,0.04)] flex flex-col gap-3">
+            <header class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">S1 • Akreditasi Baik Sekali</span>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Sains Data &amp; Kecerdasan Buatan</h3>
+            </header>
+            <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">Mendalami pembelajaran mesin, pemrosesan bahasa alami, dan analitik data skala besar.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Fasilitas (4 Kartu Bergambar) -->
+    <section id="fasilitas" class="py-12 lg:py-16 bg-surface-card border-y border-outline-subtle">
+      <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+        <div class="flex flex-col gap-2 max-w-prose">
+          <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Fasilitas</h2>
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Lingkungan belajar dan laboratorium modern untuk mendukung riset mahasiswa.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          <article class="h-full bg-surface border border-outline-subtle rounded-md overflow-hidden shadow-[0_1px_3px_rgba(15,23,42,0.06),0_4px_12px_rgba(15,23,42,0.04)] flex flex-col">
+            <div class="w-full aspect-video bg-surface-subtle overflow-hidden">
+              <img src="images/image_3.png" alt="Laboratorium AI dan Komputasi" class="w-full h-full object-cover">
+            </div>
+            <div class="p-5 flex flex-col gap-1.5">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Laboratorium AI &amp; Komputasi</h3>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Stasiun kerja GPU khusus untuk pelatihan model dan riset visi komputer.</p>
+            </div>
+          </article>
+
+          <article class="h-full bg-surface border border-outline-subtle rounded-md overflow-hidden shadow-[0_1px_3px_rgba(15,23,42,0.06),0_4px_12px_rgba(15,23,42,0.04)] flex flex-col">
+            <div class="w-full aspect-video bg-surface-subtle overflow-hidden">
+              <img src="images/image_4.png" alt="Perpustakaan Digital Kampus" class="w-full h-full object-cover">
+            </div>
+            <div class="p-5 flex flex-col gap-1.5">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Perpustakaan Digital</h3>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Akses jurnal ilmiah internasional dan ruang baca tenang berkecepatan tinggi.</p>
+            </div>
+          </article>
+
+          <article class="h-full bg-surface border border-outline-subtle rounded-md overflow-hidden shadow-[0_1px_3px_rgba(15,23,42,0.06),0_4px_12px_rgba(15,23,42,0.04)] flex flex-col">
+            <div class="w-full aspect-video bg-surface-subtle overflow-hidden">
+              <img src="images/image_5.png" alt="Inkubator Startup Mahasiswa" class="w-full h-full object-cover">
+            </div>
+            <div class="p-5 flex flex-col gap-1.5">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Inkubator Startup</h3>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Ruang kerja kolaboratif untuk pengembangan produk digital lintas tim.</p>
+            </div>
+          </article>
+
+          <article class="h-full bg-surface border border-outline-subtle rounded-md overflow-hidden shadow-[0_1px_3px_rgba(15,23,42,0.06),0_4px_12px_rgba(15,23,42,0.04)] flex flex-col">
+            <div class="w-full aspect-video bg-surface-subtle overflow-hidden">
+              <img src="images/image_6.png" alt="Pusat Data dan Jaringan Kampus" class="w-full h-full object-cover">
+            </div>
+            <div class="p-5 flex flex-col gap-1.5">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Pusat Data &amp; Jaringan</h3>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Infrastruktur praktikum komputasi awan dan simulasi keamanan siber.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Proyek Terbaru (6 Kartu: gambar, judul, nama mahasiswa, chip tag) -->
+    <section id="proyek-terbaru" class="py-12 lg:py-16">
+      <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="flex flex-col gap-2 max-w-prose">
+            <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Proyek Terbaru</h2>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Karya pilihan mahasiswa dari berbagai bidang komputasi dan rekayasa.</p>
+          </div>
+          <a href="#galeri-lengkap" class="inline-flex items-center gap-1.5 min-h-touch-min px-4 py-2 rounded text-primary hover:bg-primary-container transition-colors duration-state-change font-label text-label-lg shrink-0" data-design-text-token="label-lg">
+            <span>Lihat Semua Proyek</span>
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+          <!-- Proyek 1 -->
+          <a href="#proyek-1" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-surface-card border border-outline-subtle rounded-md overflow-hidden shadow-[0_1px_3px_rgba(15,23,42,0.06),0_4px_12px_rgba(15,23,42,0.04)] hover:border-primary transition-colors duration-state-change flex flex-col">
+            <div class="w-full aspect-video bg-surface-subtle overflow-hidden">
+              <img src="images/image_7.png" alt="Pemantauan Lalu Lintas Cerdas" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 flex flex-col gap-3 flex-1">
+              <div class="flex flex-wrap gap-2">
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">AI</span>
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">IoT</span>
+              </div>
+              <h3 class="font-title text-title-lg text-on-surface group-hover:text-primary transition-colors" data-design-text-token="title-lg">Pemantauan Lalu Lintas Cerdas</h3>
+              <p class="font-body text-body-sm text-on-surface-muted mt-auto" data-design-text-token="body-sm">Raka Pratama</p>
+            </div>
+          </a>
+
+          <!-- Proyek 2 -->
+          <a href="#proyek-2" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-surface-card border border-outline-subtle rounded-md overflow-hidden shadow-[0_1px_3px_rgba(15,23,42,0.06),0_4px_12px_rgba(15,23,42,0.04)] hover:border-primary transition-colors duration-state-change flex flex-col">
+            <div class="w-full aspect-video bg-surface-subtle overflow-hidden">
+              <img src="images/image_8.png" alt="Deteksi Hama Lahan Padi" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 flex flex-col gap-3 flex-1">
+              <div class="flex flex-wrap gap-2">
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">IoT</span>
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Data</span>
+              </div>
+              <h3 class="font-title text-title-lg text-on-surface group-hover:text-primary transition-colors" data-design-text-token="title-lg">Deteksi Hama Lahan Padi</h3>
+              <p class="font-body text-body-sm text-on-surface-muted mt-auto" data-design-text-token="body-sm">Siti Rahmawati</p>
+            </div>
+          </a>
+
+          <!-- Proyek 3 -->
+          <a href="#proyek-3" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-surface-card border border-outline-subtle rounded-md overflow-hidden shadow-[0_1px_3px_rgba(15,23,42,0.06),0_4px_12px_rgba(15,23,42,0.04)] hover:border-primary transition-colors duration-state-change flex flex-col">
+            <div class="w-full aspect-video bg-surface-subtle overflow-hidden">
+              <img src="images/image_9.png" alt="Penerjemah Bahasa Isyarat" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 flex flex-col gap-3 flex-1">
+              <div class="flex flex-wrap gap-2">
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Mobile</span>
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">AI</span>
+              </div>
+              <h3 class="font-title text-title-lg text-on-surface group-hover:text-primary transition-colors" data-design-text-token="title-lg">Penerjemah Bahasa Isyarat</h3>
+              <p class="font-body text-body-sm text-on-surface-muted mt-auto" data-design-text-token="body-sm">Nadia Kusuma</p>
+            </div>
+          </a>
+
+          <!-- Proyek 4 -->
+          <a href="#proyek-4" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-surface-card border border-outline-subtle rounded-md overflow-hidden shadow-[0_1px_3px_rgba(15,23,42,0.06),0_4px_12px_rgba(15,23,42,0.04)] hover:border-primary transition-colors duration-state-change flex flex-col">
+            <div class="w-full aspect-video bg-surface-subtle overflow-hidden">
+              <img src="images/image_10.png" alt="Sistem Penjadwalan Kuliah Otomatis" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 flex flex-col gap-3 flex-1">
+              <div class="flex flex-wrap gap-2">
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Web</span>
+              </div>
+              <h3 class="font-title text-title-lg text-on-surface group-hover:text-primary transition-colors" data-design-text-token="title-lg">Sistem Penjadwalan Kuliah Otomatis</h3>
+              <p class="font-body text-body-sm text-on-surface-muted mt-auto" data-design-text-token="body-sm">Dimas Santoso</p>
+            </div>
+          </a>
+
+          <!-- Proyek 5 -->
+          <a href="#proyek-5" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-surface-card border border-outline-subtle rounded-md overflow-hidden shadow-[0_1px_3px_rgba(15,23,42,0.06),0_4px_12px_rgba(15,23,42,0.04)] hover:border-primary transition-colors duration-state-change flex flex-col">
+            <div class="w-full aspect-video bg-surface-subtle overflow-hidden">
+              <img src="images/image_11.png" alt="Aplikasi Bus Kampus Terpadu" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 flex flex-col gap-3 flex-1">
+              <div class="flex flex-wrap gap-2">
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Mobile</span>
+              </div>
+              <h3 class="font-title text-title-lg text-on-surface group-hover:text-primary transition-colors" data-design-text-token="title-lg">Aplikasi Bus Kampus Terpadu</h3>
+              <p class="font-body text-body-sm text-on-surface-muted mt-auto" data-design-text-token="body-sm">Bagas Nugroho</p>
+            </div>
+          </a>
+
+          <!-- Proyek 6 -->
+          <a href="#proyek-6" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-surface-card border border-outline-subtle rounded-md overflow-hidden shadow-[0_1px_3px_rgba(15,23,42,0.06),0_4px_12px_rgba(15,23,42,0.04)] hover:border-primary transition-colors duration-state-change flex flex-col">
+            <div class="w-full aspect-video bg-surface-subtle overflow-hidden">
+              <img src="images/image_12.png" alt="Peta Risiko Banjir Berbasis Data" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 flex flex-col gap-3 flex-1">
+              <div class="flex flex-wrap gap-2">
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Data</span>
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Web</span>
+              </div>
+              <h3 class="font-title text-title-lg text-on-surface group-hover:text-primary transition-colors" data-design-text-token="title-lg">Peta Risiko Banjir Berbasis Data</h3>
+              <p class="font-body text-body-sm text-on-surface-muted mt-auto" data-design-text-token="body-sm">Aulia Putri</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Berita Terbaru (3 Kartu) -->
+    <section id="berita-terbaru" class="py-12 lg:py-16 bg-surface-card border-y border-outline-subtle">
+      <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Berita Terbaru</h2>
+          <a href="#daftar-berita" class="inline-flex items-center gap-1.5 min-h-touch-min px-4 py-2 rounded text-primary hover:bg-primary-container transition-colors duration-state-change font-label text-label-lg shrink-0" data-design-text-token="label-lg">
+            <span>Semua Berita</span>
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <a href="#berita-1" class="group h-full bg-surface border border-outline-subtle rounded-md overflow-hidden shadow-[0_1px_3px_rgba(15,23,42,0.06),0_4px_12px_rgba(15,23,42,0.04)] hover:border-primary transition-colors duration-state-change flex flex-col">
+            <div class="w-full aspect-video bg-surface-subtle overflow-hidden">
+              <img src="images/image_13.png" alt="Simposium Nasional Kecerdasan Buatan" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 flex flex-col gap-2">
+              <span class="font-label text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">20 Desember 2026</span>
+              <h3 class="font-title text-title-lg text-on-surface group-hover:text-primary transition-colors" data-design-text-token="title-lg">Simposium Nasional Kecerdasan Buatan 2026</h3>
+              <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">Forum peneliti membahas penerapan model bahasa lokal dan tata kelola data sektor publik.</p>
+            </div>
+          </a>
+
+          <a href="#berita-2" class="group h-full bg-surface border border-outline-subtle rounded-md overflow-hidden shadow-[0_1px_3px_rgba(15,23,42,0.06),0_4px_12px_rgba(15,23,42,0.04)] hover:border-primary transition-colors duration-state-change flex flex-col">
+            <div class="w-full aspect-video bg-surface-subtle overflow-hidden">
+              <img src="images/image_6.png" alt="Kompetisi Keamanan Jaringan Nasional" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 flex flex-col gap-2">
+              <span class="font-label text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">14 Desember 2026</span>
+              <h3 class="font-title text-title-lg text-on-surface group-hover:text-primary transition-colors" data-design-text-token="title-lg">Tim Mahasiswa Raih Juara I Keamanan Siber</h3>
+              <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">Tiga mahasiswa Teknik Informatika menjuarai kompetisi pertahanan jaringan tingkat nasional.</p>
+            </div>
+          </a>
+
+          <a href="#berita-3" class="group h-full bg-surface border border-outline-subtle rounded-md overflow-hidden shadow-[0_1px_3px_rgba(15,23,42,0.06),0_4px_12px_rgba(15,23,42,0.04)] hover:border-primary transition-colors duration-state-change flex flex-col">
+            <div class="w-full aspect-video bg-surface-subtle overflow-hidden">
+              <img src="images/image_5.png" alt="Peresmian Ruang Inkubator Bisnis Digital" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 flex flex-col gap-2">
+              <span class="font-label text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">8 Desember 2026</span>
+              <h3 class="font-title text-title-lg text-on-surface group-hover:text-primary transition-colors" data-design-text-token="title-lg">Peresmian Inkubator Teknologi Bersama Mitra</h3>
+              <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">Fasilitas baru mendampingi tim tugas akhir untuk menguji prototipe langsung ke pengguna.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Pengumuman (Daftar 3 Baris dengan Tanggal) -->
+    <section id="pengumuman" class="py-12 lg:py-16">
+      <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Pengumuman</h2>
+        </div>
+
+        <div class="bg-surface-card border border-outline-subtle rounded-md shadow-[0_1px_3px_rgba(15,23,42,0.06),0_4px_12px_rgba(15,23,42,0.04)] divide-y divide-outline-subtle">
+          <a href="#pengumuman-1" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-6 hover:bg-surface transition-colors duration-state-change">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+              <span class="inline-flex items-center self-start px-3 py-1 rounded-full bg-accent text-on-accent font-label text-label-sm" data-design-text-token="label-sm">Penting</span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Pembukaan Pendaftaran Mahasiswa Baru Gelombang I Tahun Akademik 2027/2028</span>
+            </div>
+            <span class="font-label text-label-md text-on-surface-muted tabular-nums shrink-0" data-design-text-token="label-md">24 Desember 2026</span>
+          </a>
+
+          <a href="#pengumuman-2" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-6 hover:bg-surface transition-colors duration-state-change">
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Jadwal Ujian Akhir Semester Gasal 2026/2027 dan Unduh Kartu Ujian</span>
+            <span class="font-label text-label-md text-on-surface-muted tabular-nums shrink-0" data-design-text-token="label-md">18 Desember 2026</span>
+          </a>
+
+          <a href="#pengumuman-3" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-6 hover:bg-surface transition-colors duration-state-change">
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Batas Akhir Pengumpulan Proposal Tugas Akhir Semester Genap</span>
+            <span class="font-label text-label-md text-on-surface-muted tabular-nums shrink-0" data-design-text-token="label-md">10 Desember 2026</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer Sederhana -->
+  <footer class="bg-surface-card border-t border-outline-subtle mt-auto">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        <div class="md:col-span-6 flex flex-col gap-2">
+          <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Institut Informatika</span>
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+            Jl. Teknologi Raya No. 88, Bandung 40132, Jawa Barat, Indonesia
+          </p>
+          <p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">
+            Telp: (022) 555-0192 • Email: info@institutinformatika.ac.id
+          </p>
+        </div>
+
+        <nav aria-label="Tautan footer" class="md:col-span-6 flex flex-wrap md:justify-end gap-x-2 gap-y-1">
+          <a href="#beranda" class="inline-flex items-center min-h-touch-min px-3 py-2 rounded text-on-surface-muted hover:text-primary font-label text-label-md" data-design-text-token="label-md">Beranda</a>
+          <a href="#sambutan" class="inline-flex items-center min-h-touch-min px-3 py-2 rounded text-on-surface-muted hover:text-primary font-label text-label-md" data-design-text-token="label-md">Profil</a>
+          <a href="#proyek-terbaru" class="inline-flex items-center min-h-touch-min px-3 py-2 rounded text-on-surface-muted hover:text-primary font-label text-label-md" data-design-text-token="label-md">Galeri Proyek</a>
+          <a href="#berita-terbaru" class="inline-flex items-center min-h-touch-min px-3 py-2 rounded text-on-surface-muted hover:text-primary font-label text-label-md" data-design-text-token="label-md">Berita</a>
+          <a href="#pengumuman" class="inline-flex items-center min-h-touch-min px-3 py-2 rounded text-on-surface-muted hover:text-primary font-label text-label-md" data-design-text-token="label-md">Pengumuman</a>
+        </nav>
+      </div>
+
+      <div class="pt-6 mt-6 border-t border-outline-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+          © 2026 Institut Informatika. Seluruh hak cipta dilindungi.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggleBtn = document.getElementById('mobile-menu-toggle');
+      var mobileMenu = document.getElementById('mobile-menu');
+      var iconOpen = document.getElementById('menu-icon-open');
+      var iconClose = document.getElementById('menu-icon-close');
+      if (!toggleBtn || !mobileMenu) return;
+      toggleBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden', !isHidden);
+        toggleBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        toggleBtn.setAttribute('aria-label', isHidden ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+        if (iconOpen && iconClose) {
+          iconOpen.classList.toggle('hidden', isHidden);
+          iconClose.classList.toggle('hidden', !isHidden);
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

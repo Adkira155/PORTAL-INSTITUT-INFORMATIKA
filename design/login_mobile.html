@@ -1,0 +1,155 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk — Institut Informatika</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E3A8A',
+        'primary-hover': '#05297A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF0FF',
+        'on-primary-container': '#05297A',
+        'accent': '#F59E0B',
+        'on-accent': '#0F172A',
+        'accent-container': '#FFEEDE',
+        'on-accent-container': '#472A00',
+        'surface': '#F8FAFC',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#EEF0FF',
+        'on-surface': '#0F172A',
+        'on-surface-muted': '#3F465C',
+        'outline': '#CBD5E1',
+        'outline-subtle': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '72px',
+        'touch-min': '44px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px] flex flex-col items-center justify-center p-4 sm:p-6" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <main class="w-full max-w-[420px] flex flex-col gap-6">
+    <!-- Identitas Kampus -->
+    <div class="flex flex-col items-center gap-2 text-center">
+      <a href="../beranda/Beranda.html" class="inline-flex items-center gap-2.5 min-h-touch-min focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-primary text-on-primary font-headline text-title-md" aria-hidden="true">II</span>
+        <span class="font-headline text-title-lg text-on-surface tracking-tight" data-design-text-token="title-lg">Institut Informatika</span>
+      </a>
+    </div>
+
+    <!-- Kartu Login di Tengah Layar (Tanpa Tautan Daftar Akun) -->
+    <section aria-label="Formulir masuk" class="bg-surface-card border border-outline-subtle rounded-md p-6 sm:p-8 shadow-[0_1px_3px_rgba(15,23,42,0.06),0_4px_12px_rgba(15,23,42,0.04)] flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Masuk</h1>
+        <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Gunakan akun resmi Institut Informatika untuk mengakses panel pengelolaan.</p>
+      </div>
+
+      <form class="flex flex-col gap-4" novalidate>
+        <div class="flex flex-col gap-1.5">
+          <label for="email" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Email</label>
+          <input id="email" name="email" type="email" value="admin@institutinformatika.ac.id" placeholder="nama@institutinformatika.ac.id" aria-invalid="true" class="w-full min-h-touch-min px-3.5 py-2.5 rounded border border-outline bg-surface-card text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="password" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Kata Sandi</label>
+          <input id="password" name="password" type="password" value="••••••••" placeholder="Masukkan kata sandi" aria-invalid="true" aria-describedby="login-error" class="w-full min-h-touch-min px-3.5 py-2.5 rounded border border-error bg-surface-card text-on-surface font-body text-body-md focus:border-error focus:ring-2 focus:ring-error/20 focus:outline-none">
+          <!-- Contoh Pesan Galat di bawah input -->
+          <p id="login-error" role="alert" class="inline-flex items-start gap-1.5 pt-1 font-body text-body-sm text-error" data-design-text-token="body-sm">
+            <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+            <span>Email atau kata sandi yang Anda masukkan tidak sesuai.</span>
+          </p>
+        </div>
+
+        <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center min-h-touch-min px-5 py-2.5 mt-1 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Masuk</span>
+        </button>
+      </form>
+    </section>
+
+    <div class="text-center">
+      <a href="../beranda/Beranda.html" class="inline-flex items-center justify-center min-h-touch-min px-3 py-2 rounded text-on-surface-muted hover:text-primary font-label text-label-md transition-colors" data-design-text-token="label-md">
+        Kembali ke Beranda
+      </a>
+    </div>
+  </main>
+
+
+
+</body></html>
