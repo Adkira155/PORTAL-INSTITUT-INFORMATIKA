@@ -116,7 +116,7 @@
             title="Proyek Terbaru"
             description="Karya pilihan mahasiswa dari berbagai bidang komputasi dan rekayasa."
             action-label="Lihat Semua Proyek"
-            :action-href="url('/proyek')"
+            :action-href="route('proyek.index')"
         />
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">

@@ -2,7 +2,7 @@
     $navItems = [
         ['label' => 'Beranda', 'href' => url('/'), 'active' => request()->routeIs('beranda')],
         ['label' => 'Profil', 'href' => url('/#sambutan'), 'active' => false],
-        ['label' => 'Galeri Proyek', 'href' => url('/proyek'), 'active' => request()->routeIs('proyek.*')],
+        ['label' => 'Galeri Proyek', 'href' => route('proyek.index'), 'active' => request()->routeIs('proyek.*')],
         ['label' => 'Berita', 'href' => url('/berita'), 'active' => request()->routeIs('berita.*')],
         ['label' => 'Pengumuman', 'href' => url('/pengumuman'), 'active' => request()->routeIs('pengumuman.*')],
     ];

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Data\ProjectData;
 use Illuminate\View\View;
 
 class HomeController extends Controller
@@ -71,113 +72,7 @@ class HomeController extends Controller
             ],
         ];
 
-        $tags = [
-            ['id' => 1, 'name' => 'AI', 'slug' => 'ai'],
-            ['id' => 2, 'name' => 'IoT', 'slug' => 'iot'],
-            ['id' => 3, 'name' => 'Data', 'slug' => 'data'],
-            ['id' => 4, 'name' => 'Web', 'slug' => 'web'],
-            ['id' => 5, 'name' => 'Mobile', 'slug' => 'mobile'],
-            ['id' => 6, 'name' => 'Game', 'slug' => 'game'],
-        ];
-
-        $projects = [
-            [
-                'id' => 1,
-                'user_id' => 1,
-                'title' => 'Pemantauan Lalu Lintas Cerdas',
-                'slug' => 'pemantauan-lalu-lintas-cerdas',
-                'student_name' => 'Raka Pratama',
-                'student_nim' => '2301001',
-                'year' => 2026,
-                'description' => 'Sistem pemantauan lalu lintas berbasis visi komputer yang mengklasifikasikan kepadatan kendaraan secara langsung.',
-                'image_path' => 'images/proyek-lalu-lintas.png',
-                'repo_url' => 'https://github.com/institut-informatika/pemantauan-lalu-lintas-cerdas',
-                'demo_url' => null,
-                'status' => 'published',
-                'published_at' => '2026-12-18',
-                'tags' => [$tags[0], $tags[1]],
-            ],
-            [
-                'id' => 2,
-                'user_id' => 1,
-                'title' => 'Deteksi Hama Lahan Padi',
-                'slug' => 'deteksi-hama-lahan-padi',
-                'student_name' => 'Siti Rahmawati',
-                'student_nim' => '2301002',
-                'year' => 2026,
-                'description' => 'Alat deteksi hama tanaman padi dengan sensor lapangan dan model klasifikasi citra daun.',
-                'image_path' => 'images/proyek-hama-padi.png',
-                'repo_url' => 'https://github.com/institut-informatika/deteksi-hama-lahan-padi',
-                'demo_url' => null,
-                'status' => 'published',
-                'published_at' => '2026-12-15',
-                'tags' => [$tags[1], $tags[2]],
-            ],
-            [
-                'id' => 3,
-                'user_id' => 1,
-                'title' => 'Penerjemah Bahasa Isyarat',
-                'slug' => 'penerjemah-bahasa-isyarat',
-                'student_name' => 'Nadia Kusuma',
-                'student_nim' => '2301003',
-                'year' => 2026,
-                'description' => 'Aplikasi penerjemah bahasa isyarat dua arah menggunakan kamera ponsel dan model pengenalan gerakan.',
-                'image_path' => 'images/proyek-bahasa-isyarat.png',
-                'repo_url' => 'https://github.com/institut-informatika/penerjemah-bahasa-isyarat',
-                'demo_url' => null,
-                'status' => 'published',
-                'published_at' => '2026-12-12',
-                'tags' => [$tags[4], $tags[0]],
-            ],
-            [
-                'id' => 4,
-                'user_id' => 1,
-                'title' => 'Sistem Penjadwalan Kuliah Otomatis',
-                'slug' => 'sistem-penjadwalan-kuliah-otomatis',
-                'student_name' => 'Dimas Santoso',
-                'student_nim' => '2301004',
-                'year' => 2026,
-                'description' => 'Platform web penjadwalan mata kuliah otomatis yang mempertimbangkan benturan ruang dan dosen.',
-                'image_path' => 'images/proyek-jadwal-kuliah.png',
-                'repo_url' => 'https://github.com/institut-informatika/sistem-penjadwalan-kuliah-otomatis',
-                'demo_url' => null,
-                'status' => 'published',
-                'published_at' => '2026-12-10',
-                'tags' => [$tags[3]],
-            ],
-            [
-                'id' => 5,
-                'user_id' => 1,
-                'title' => 'Aplikasi Bus Kampus Terpadu',
-                'slug' => 'aplikasi-bus-kampus-terpadu',
-                'student_name' => 'Bagas Nugroho',
-                'student_nim' => '2301005',
-                'year' => 2026,
-                'description' => 'Aplikasi pelacakan bus kampus dengan jadwal real-time dan informasi rute terdekat.',
-                'image_path' => 'images/proyek-bus-kampus.png',
-                'repo_url' => 'https://github.com/institut-informatika/aplikasi-bus-kampus-terpadu',
-                'demo_url' => null,
-                'status' => 'published',
-                'published_at' => '2026-12-08',
-                'tags' => [$tags[4]],
-            ],
-            [
-                'id' => 6,
-                'user_id' => 1,
-                'title' => 'Peta Risiko Banjir Berbasis Data',
-                'slug' => 'peta-risiko-banjir-berbasis-data',
-                'student_name' => 'Aulia Putri',
-                'student_nim' => '2301006',
-                'year' => 2026,
-                'description' => 'Peta interaktif risiko banjir yang menggabungkan data curah hujan dan elevasi wilayah.',
-                'image_path' => 'images/proyek-risiko-banjir.png',
-                'repo_url' => 'https://github.com/institut-informatika/peta-risiko-banjir-berbasis-data',
-                'demo_url' => null,
-                'status' => 'published',
-                'published_at' => '2026-12-05',
-                'tags' => [$tags[2], $tags[3]],
-            ],
-        ];
+        $projects = array_slice(ProjectData::published(), 0, 6);
 
         $news = [
             [
