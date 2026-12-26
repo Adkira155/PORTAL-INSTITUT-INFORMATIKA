@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 use RuntimeException;
 
 class UserSeeder extends Seeder
@@ -18,7 +19,7 @@ class UserSeeder extends Seeder
     {
         $emailVariable = strtoupper($role).'_EMAIL';
         $passwordVariable = strtoupper($role).'_PASSWORD';
-        $email = trim((string) config("seed.{$role}.email"));
+        $email = Str::lower(trim((string) config("seed.{$role}.email")));
         $password = (string) config("seed.{$role}.password");
 
         if ($email === '' || $password === '') {

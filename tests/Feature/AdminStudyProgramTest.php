@@ -160,6 +160,44 @@ class AdminStudyProgramTest extends TestCase
         $this->assertDatabaseCount('study_programs', 1);
     }
 
+    public function test_nama_program_studi_unik_tanpa_membedakan_kapital_dan_mengabaikan_dirinya_sendiri(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $ti = StudyProgram::factory()->create(['name' => 'Teknik Informatika']);
+        $si = StudyProgram::factory()->create(['name' => 'Sistem Informasi']);
+
+        $this->actingAs($admin)
+            ->from(route('admin.program-studi.create'))
+            ->post(route('admin.program-studi.store'), [
+                'name' => 'TEKNIK INFORMATIKA',
+                'level' => 'S1',
+                'description' => 'Deskripsi program studi.',
+            ])
+            ->assertRedirect(route('admin.program-studi.create'))
+            ->assertSessionHasErrors(['name' => 'Nama program studi sudah digunakan.']);
+
+        $this->actingAs($admin)
+            ->from(route('admin.program-studi.edit', $si))
+            ->put(route('admin.program-studi.update', $si), [
+                'name' => 'teknik informatika',
+                'level' => 'S1',
+                'description' => 'Deskripsi program studi.',
+            ])
+            ->assertSessionHasErrors(['name' => 'Nama program studi sudah digunakan.']);
+
+        $this->actingAs($admin)
+            ->put(route('admin.program-studi.update', $ti), [
+                'name' => 'TEKNIK INFORMATIKA',
+                'level' => 'S1',
+                'description' => 'Deskripsi program studi.',
+            ])
+            ->assertRedirect(route('admin.program-studi.index'))
+            ->assertSessionHasNoErrors();
+
+        $this->assertSame('TEKNIK INFORMATIKA', $ti->fresh()->name);
+        $this->assertDatabaseCount('study_programs', 2);
+    }
+
     public function test_halaman_tambah_dan_ubah_program_studi_ditampilkan(): void
     {
         $admin = User::factory()->admin()->create();

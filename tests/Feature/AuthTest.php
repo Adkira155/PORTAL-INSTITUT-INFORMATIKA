@@ -32,6 +32,21 @@ class AuthTest extends TestCase
         $this->assertAuthenticatedAs($user);
     }
 
+    public function test_login_mencocokkan_email_tanpa_membedakan_kapital(): void
+    {
+        $user = User::factory()->admin()->create([
+            'email' => 'admin@example.com',
+            'password' => 'rahasia123',
+        ]);
+
+        $this->post('/login', [
+            'email' => 'ADMIN@EXAMPLE.COM',
+            'password' => 'rahasia123',
+        ])->assertRedirect(route('admin.dashboard'));
+
+        $this->assertAuthenticatedAs($user);
+    }
+
     public function test_session_id_diperbarui_setelah_login(): void
     {
         $user = User::factory()->create(['password' => 'rahasia123']);

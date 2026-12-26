@@ -88,7 +88,7 @@
     <x-ui.section id="program-studi">
         <x-ui.section-header
             title="Program Studi"
-            description="Tiga program sarjana unggulan yang dirancang untuk kebutuhan industri teknologi modern."
+            description="Program studi unggulan yang dirancang untuk kebutuhan industri teknologi modern."
         />
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">

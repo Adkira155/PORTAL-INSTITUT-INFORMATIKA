@@ -98,6 +98,45 @@ class AdminUserTest extends TestCase
         $this->assertTrue(Hash::check('rahasia123', $user->password));
     }
 
+    public function test_email_pengguna_disimpan_dalam_huruf_kecil_dan_unik_tanpa_membedakan_kapital(): void
+    {
+        $admin = User::factory()->admin()->create();
+
+        $this->actingAs($admin)->post(route('admin.pengguna.store'), [
+            'name' => 'Rina Editor',
+            'email' => 'Rina.Editor@Example.COM',
+            'password' => 'rahasia123',
+            'password_confirmation' => 'rahasia123',
+            'role' => 'editor',
+        ])->assertRedirect(route('admin.pengguna.index'));
+
+        $this->assertDatabaseHas('users', ['email' => 'rina.editor@example.com']);
+
+        $target = User::query()->where('email', 'rina.editor@example.com')->firstOrFail();
+
+        $this->actingAs($admin)->put(route('admin.pengguna.update', $target), [
+            'name' => 'Rina Editor',
+            'email' => 'RINA.EDITOR@EXAMPLE.COM',
+            'password' => '',
+            'password_confirmation' => '',
+            'role' => 'editor',
+        ])->assertRedirect(route('admin.pengguna.index'));
+
+        $this->assertDatabaseHas('users', ['id' => $target->id, 'email' => 'rina.editor@example.com']);
+
+        $this->actingAs($admin)
+            ->from(route('admin.pengguna.create'))
+            ->post(route('admin.pengguna.store'), [
+                'name' => 'Email Ganda',
+                'email' => 'RINA.EDITOR@EXAMPLE.COM',
+                'password' => 'rahasia123',
+                'password_confirmation' => 'rahasia123',
+                'role' => 'editor',
+            ])
+            ->assertRedirect(route('admin.pengguna.create'))
+            ->assertSessionHasErrors(['email' => 'Email sudah digunakan.']);
+    }
+
     public function test_password_kosong_saat_edit_tidak_mengubah_password_dan_email_sendiri_diizinkan(): void
     {
         $admin = User::factory()->admin()->create();

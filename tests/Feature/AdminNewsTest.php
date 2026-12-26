@@ -74,6 +74,27 @@ class AdminNewsTest extends TestCase
         Storage::disk('local')->assertExists($news->image_path);
     }
 
+    public function test_gambar_berita_hasil_unggahan_tampil_di_daftar_berita(): void
+    {
+        $editor = User::factory()->editor()->create();
+
+        $this->actingAs($editor)->post(route('admin.berita.store'), [
+            'title' => 'Berita Bergambar di Daftar',
+            'excerpt' => 'Ringkasan berita bergambar untuk daftar.',
+            'content' => 'Isi berita bergambar yang panjangnya lebih dari dua puluh karakter.',
+            'status' => 'published',
+            'image' => UploadedFile::fake()->image('berita.jpg', 800, 450)->size(600),
+        ])->assertRedirect(route('admin.berita.index'));
+
+        $news = News::query()->firstOrFail();
+        $imageUrl = Storage::disk('local')->url($news->image_path);
+
+        $this->get(route('berita.index'))
+            ->assertOk()
+            ->assertSee('src="'.$imageUrl.'"', false)
+            ->assertDontSee('src="'.asset($news->image_path).'"', false);
+    }
+
     public function test_slug_berita_unik_memakai_akhiran_dan_tidak_berubah_saat_diedit(): void
     {
         $editor = User::factory()->editor()->create();

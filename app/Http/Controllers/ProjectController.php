@@ -6,6 +6,7 @@ use App\Models\StudentProject;
 use App\Models\Tag;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class ProjectController extends Controller
@@ -16,6 +17,9 @@ class ProjectController extends Controller
 
         if (! is_string($activeTag) || trim($activeTag) === '') {
             $activeTag = null;
+        } else {
+            $activeTag = Str::lower(trim($activeTag));
+            $request->query->set('tag', $activeTag);
         }
 
         $projects = StudentProject::query()

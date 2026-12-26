@@ -12,7 +12,7 @@
 <a href="{{ $href }}" class="group bg-surface-card border border-outline-subtle rounded-md overflow-hidden shadow-card hover:border-primary transition-colors duration-state-change flex flex-col md:flex-row focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
     @if ($imagePath)
         <div class="w-full md:w-72 shrink-0 aspect-video md:aspect-auto bg-surface-subtle overflow-hidden">
-            <img src="{{ asset($imagePath) }}" alt="{{ $imageAlt ?? $title }}" class="w-full h-full object-cover" loading="lazy">
+            <img src="{{ \App\Support\ImageUrl::for($imagePath) }}" alt="{{ $imageAlt ?? $title }}" class="w-full h-full object-cover" loading="lazy">
         </div>
     @endif
 

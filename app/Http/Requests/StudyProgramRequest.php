@@ -3,7 +3,9 @@
 namespace App\Http\Requests;
 
 use App\Models\StudyProgram;
+use Closure;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class StudyProgramRequest extends FormRequest
@@ -30,7 +32,20 @@ class StudyProgramRequest extends FormRequest
                 'required',
                 'string',
                 'max:100',
-                Rule::unique('study_programs', 'name')->ignore($programId),
+                function (string $attribute, mixed $value, Closure $fail) use ($programId): void {
+                    if (! is_string($value)) {
+                        return;
+                    }
+
+                    $duplicate = StudyProgram::query()
+                        ->whereRaw('LOWER(name) = ?', [Str::lower($value)])
+                        ->when($programId !== null, fn ($query) => $query->where('id', '!=', $programId))
+                        ->exists();
+
+                    if ($duplicate) {
+                        $fail('Nama program studi sudah digunakan.');
+                    }
+                },
             ],
             'level' => ['required', 'string', Rule::in(['D3', 'D4', 'S1', 'S2'])],
             'description' => ['required', 'string'],

@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use App\Models\User;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class UserRequest extends FormRequest
@@ -17,7 +18,7 @@ class UserRequest extends FormRequest
     {
         $this->merge([
             'name' => trim((string) $this->input('name')),
-            'email' => trim((string) $this->input('email')),
+            'email' => Str::lower(trim((string) $this->input('email'))),
         ]);
     }
 

@@ -3,8 +3,9 @@
 namespace App\Http\Requests;
 
 use App\Models\Tag;
+use Closure;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
+use Illuminate\Support\Str;
 
 class TagRequest extends FormRequest
 {
@@ -30,7 +31,20 @@ class TagRequest extends FormRequest
                 'required',
                 'string',
                 'max:30',
-                Rule::unique('tags', 'name')->ignore($tagId),
+                function (string $attribute, mixed $value, Closure $fail) use ($tagId): void {
+                    if (! is_string($value)) {
+                        return;
+                    }
+
+                    $duplicate = Tag::query()
+                        ->whereRaw('LOWER(name) = ?', [Str::lower($value)])
+                        ->when($tagId !== null, fn ($query) => $query->where('id', '!=', $tagId))
+                        ->exists();
+
+                    if ($duplicate) {
+                        $fail('Nama tag sudah digunakan.');
+                    }
+                },
             ],
         ];
     }

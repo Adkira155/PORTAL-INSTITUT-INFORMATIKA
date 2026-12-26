@@ -1,0 +1,47 @@
+DAFTAR LIBRARY PROYEK WEBSITE INSTITUT INFORMATIKA
+
+Versi di bawah mengikuti batas versi pada composer.json dan package.json.
+
+[Backend - Composer]
+- php ^8.3
+  Bahasa pemrograman yang menjalankan aplikasi Laravel.
+- laravel/framework ^13.0
+  Framework utama: routing, controller, Eloquent, validasi, Blade, dan middleware.
+- laravel/tinker ^3.0
+  Konsol interaktif untuk mencoba kode Laravel dari terminal.
+
+[Backend - Development]
+- fakerphp/faker ^1.23
+  Membuat data palsu untuk factory dan pengujian.
+- laravel/pail ^1.2.5
+  Menampilkan log aplikasi secara langsung di terminal.
+- laravel/pint ^1.27
+  Merapikan gaya penulisan kode PHP sesuai konvensi Laravel.
+- mockery/mockery ^1.6
+  Membuat objek tiruan (mock) untuk pengujian.
+- nunomaduro/collision ^8.6
+  Menampilkan pesan error terminal yang lebih mudah dibaca.
+- phpunit/phpunit ^12.5.12
+  Menjalankan test otomatis aplikasi.
+
+[Frontend - NPM]
+- alpinejs ^3.17.6
+  Menambah interaksi ringan di browser, misalnya menu mobile, dropdown, dan konfirmasi hapus.
+
+[Frontend - Development]
+- @tailwindcss/vite ^4.0.0
+  Menghubungkan Tailwind CSS dengan Vite.
+- axios ^1.11.0
+  Klien HTTP untuk permintaan JavaScript; tersedia dari bootstrap bawaan Laravel.
+- concurrently ^9.0.1
+  Menjalankan beberapa perintah NPM bersamaan, misalnya server dan Vite.
+- laravel-vite-plugin ^2.0.0
+  Menghubungkan Laravel dengan aset yang dibangun Vite.
+- tailwindcss ^4.0.0
+  Utilitas CSS untuk menyusun tampilan responsif.
+- vite ^7.0.7
+  Membangun dan menyajikan aset CSS/JavaScript saat pengembangan.
+
+Catatan pemasangan:
+- Backend: composer install
+- Frontend: npm install, lalu npm run build untuk aset produksi.

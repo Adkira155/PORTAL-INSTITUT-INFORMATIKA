@@ -90,6 +90,32 @@ class AdminTagTest extends TestCase
         $this->assertDatabaseCount('tags', 1);
     }
 
+    public function test_nama_tag_unik_tanpa_membedakan_kapital_dan_mengabaikan_dirinya_sendiri(): void
+    {
+        $editor = User::factory()->editor()->create();
+        $web = Tag::factory()->create(['name' => 'Web']);
+        $mobile = Tag::factory()->create(['name' => 'Mobile']);
+
+        $this->actingAs($editor)
+            ->from(route('admin.tag.create'))
+            ->post(route('admin.tag.store'), ['name' => 'WEB'])
+            ->assertRedirect(route('admin.tag.create'))
+            ->assertSessionHasErrors(['name' => 'Nama tag sudah digunakan.']);
+
+        $this->actingAs($editor)
+            ->from(route('admin.tag.edit', $mobile))
+            ->put(route('admin.tag.update', $mobile), ['name' => 'web'])
+            ->assertSessionHasErrors(['name' => 'Nama tag sudah digunakan.']);
+
+        $this->actingAs($editor)
+            ->put(route('admin.tag.update', $web), ['name' => 'WEB'])
+            ->assertRedirect(route('admin.tag.index'))
+            ->assertSessionHasNoErrors();
+
+        $this->assertSame('WEB', $web->fresh()->name);
+        $this->assertDatabaseCount('tags', 2);
+    }
+
     public function test_tag_dapat_dihapus_dengan_konfirmasi_dan_melepas_pivot_tanpa_menghapus_proyek(): void
     {
         $editor = User::factory()->editor()->create();

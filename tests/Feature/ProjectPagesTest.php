@@ -63,7 +63,7 @@ class ProjectPagesTest extends TestCase
         ]);
         $draft->tags()->attach($web);
 
-        $response = $this->get('/proyek?tag=web');
+        $response = $this->get('/proyek?tag=WEB');
 
         $response->assertOk();
         $response->assertSee('Proyek Web 1');
@@ -73,14 +73,16 @@ class ProjectPagesTest extends TestCase
         $response->assertSee('Menampilkan 1–9 dari 11 proyek');
         $response->assertSee('aria-current="page"', false);
         $response->assertSee('tag=web', false);
+        $response->assertDontSee('tag=WEB', false);
         $response->assertSee('page=2', false);
 
-        $this->get('/proyek?tag=web&page=2')
+        $this->get('/proyek?tag=WEB&page=2')
             ->assertOk()
             ->assertSee('Menampilkan 10–11 dari 11 proyek')
             ->assertSee('Proyek Web 10')
             ->assertSee('Proyek Web 11')
             ->assertSee('tag=web', false)
+            ->assertDontSee('tag=WEB', false)
             ->assertSee('page=1', false);
     }
 
