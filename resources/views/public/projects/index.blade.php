@@ -22,9 +22,9 @@
 
                     @foreach ($tags as $tag)
                         <x-ui.filter-chip
-                            :label="$tag['name']"
-                            :href="route('proyek.index', ['tag' => $tag['slug']])"
-                            :active="$activeTag === $tag['slug']"
+                            :label="$tag->name"
+                            :href="route('proyek.index', ['tag' => $tag->slug])"
+                            :active="$activeTag === $tag->slug"
                         />
                     @endforeach
                 </div>

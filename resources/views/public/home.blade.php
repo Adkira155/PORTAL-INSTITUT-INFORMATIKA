@@ -12,11 +12,11 @@
                 </div>
 
                 <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
-                    {{ $siteProfile['hero_title'] }}
+                    {{ $siteProfile->hero_title }}
                 </h1>
 
                 <p class="font-body text-body-lg text-on-surface-muted max-w-prose text-pretty">
-                    {{ $siteProfile['hero_tagline'] }}
+                    {{ $siteProfile->hero_tagline }}
                 </p>
 
                 <div class="flex flex-wrap items-center gap-3 pt-1">
@@ -29,7 +29,7 @@
 
             <div class="lg:col-span-5">
                 <div class="rounded-md overflow-hidden border border-outline-subtle shadow-card bg-surface-subtle">
-                    <img src="{{ asset($siteProfile['hero_image_path']) }}" alt="Mahasiswa Institut Informatika berkolaborasi di laboratorium inovasi kampus" class="w-full aspect-video object-cover">
+                    <img src="{{ asset('images/hero-kampus.png') }}" alt="Mahasiswa Institut Informatika berkolaborasi di laboratorium inovasi kampus" class="w-full aspect-video object-cover">
                 </div>
             </div>
         </div>
@@ -40,15 +40,15 @@
             <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center">
                 <div class="md:col-span-4 lg:col-span-3">
                     <div class="rounded-md overflow-hidden border border-outline-subtle bg-surface-subtle aspect-square">
-                        <img src="{{ asset($siteProfile['welcome_image_path']) }}" alt="Foto {{ $siteProfile['welcome_name'] }}, {{ $siteProfile['welcome_position'] }}" class="w-full h-full object-cover" loading="lazy">
+                        <img src="{{ asset('images/sambutan-rektor.png') }}" alt="Foto {{ $siteProfile->welcome_name }}, Rektor Institut Informatika" class="w-full h-full object-cover" loading="lazy">
                     </div>
                 </div>
                 <div class="md:col-span-8 lg:col-span-9 flex flex-col gap-3">
                     <span class="font-label text-label-sm text-primary">Sambutan Pimpinan</span>
-                    <h2 class="font-headline text-headline-md text-on-surface">{{ $siteProfile['welcome_name'] }}</h2>
-                    <p class="font-label text-label-md text-on-surface-muted">{{ $siteProfile['welcome_position'] }}</p>
+                    <h2 class="font-headline text-headline-md text-on-surface">{{ $siteProfile->welcome_name }}</h2>
+                    <p class="font-label text-label-md text-on-surface-muted">Rektor Institut Informatika</p>
                     <p class="font-body text-body-md text-on-surface-muted max-w-prose text-pretty">
-                        {{ $siteProfile['welcome_message'] }}
+                        {{ $siteProfile->welcome_message }}
                     </p>
                 </div>
             </div>
@@ -65,7 +65,7 @@
                     <h3 class="font-title text-title-lg text-on-surface">Visi</h3>
                 </div>
                 <p class="font-body text-body-md text-on-surface-muted text-pretty">
-                    {{ $siteProfile['vision'] }}
+                    {{ $siteProfile->vision }}
                 </p>
             </article>
 
@@ -75,7 +75,7 @@
                     <h3 class="font-title text-title-lg text-on-surface">Misi</h3>
                 </div>
                 <ul class="flex flex-col gap-2 font-body text-body-md text-on-surface-muted list-disc pl-5">
-                    @foreach (preg_split('/\r\n|\r|\n/', $siteProfile['mission']) as $mission)
+                    @foreach (preg_split('/\r\n|\r|\n/', $siteProfile->mission ?? '') as $mission)
                         @if (trim($mission) !== '')
                             <li>{{ trim($mission) }}</li>
                         @endif

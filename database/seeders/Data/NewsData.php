@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Data;
+namespace Database\Seeders\Data;
 
 class NewsData
 {

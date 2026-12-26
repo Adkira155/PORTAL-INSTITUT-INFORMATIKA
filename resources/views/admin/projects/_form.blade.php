@@ -133,7 +133,7 @@
         @if ($currentImage)
             <figure class="mt-2 flex flex-col gap-1.5">
                 <img
-                    src="{{ \Illuminate\Support\Facades\Storage::disk(config('filesystems.default'))->url($currentImage) }}"
+                    src="{{ \App\Support\ImageUrl::for($currentImage) }}"
                     alt="Gambar proyek {{ $project->title }}"
                     class="w-full max-w-md aspect-video object-cover rounded border border-outline-subtle bg-surface-subtle"
                 >

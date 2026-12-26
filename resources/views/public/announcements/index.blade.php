@@ -14,12 +14,18 @@
 
             <section aria-label="Daftar pengumuman kampus" class="flex flex-col gap-5">
                 @foreach ($announcements as $announcement)
+                    @php
+                        $summary = \Illuminate\Support\Str::limit(
+                            str_replace(["\r\n", "\r", "\n"], ' ', $announcement->content),
+                            160
+                        );
+                    @endphp
+
                     <x-cards.article-list-card
-                        :href="route('pengumuman.show', $announcement['slug'])"
-                        :title="$announcement['title']"
-                        :date="$announcement['display_date']"
-                        :summary="$announcement['summary']"
-                        :badge="! empty($announcement['is_important']) ? 'Penting' : null"
+                        :href="route('pengumuman.show', $announcement->slug)"
+                        :title="$announcement->title"
+                        :date="$announcement->published_at?->locale('id')->translatedFormat('j F Y') ?? '-'"
+                        :summary="$summary"
                     />
                 @endforeach
             </section>

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Database\Factories\StudentProjectFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -44,5 +45,13 @@ class StudentProject extends Model
     public function tags(): BelongsToMany
     {
         return $this->belongsToMany(Tag::class, 'project_tag');
+    }
+
+    /**
+     * @param  Builder<StudentProject>  $query
+     */
+    public function scopePublished(Builder $query): void
+    {
+        $query->where('status', 'published');
     }
 }

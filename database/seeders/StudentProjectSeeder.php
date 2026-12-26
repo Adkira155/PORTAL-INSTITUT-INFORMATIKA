@@ -2,10 +2,10 @@
 
 namespace Database\Seeders;
 
-use App\Data\ProjectData;
 use App\Models\StudentProject;
 use App\Models\Tag;
 use App\Models\User;
+use Database\Seeders\Data\ProjectData;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Carbon;
 

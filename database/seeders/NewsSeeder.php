@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
-use App\Data\NewsData;
 use App\Models\News;
 use App\Models\User;
+use Database\Seeders\Data\NewsData;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Carbon;
 

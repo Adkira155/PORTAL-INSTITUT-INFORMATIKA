@@ -10,16 +10,13 @@
                 <p class="font-body text-body-sm text-on-surface-muted">Ringkasan konten akademik dan portofolio proyek mahasiswa.</p>
             </div>
 
-            {{-- Tombol belum berfungsi: halaman tambah proyek dikerjakan di tahap backend. --}}
-            <button
-                type="button"
-                aria-disabled="true"
-                title="Belum tersedia"
-                class="inline-flex items-center justify-center gap-2 min-h-touch-min px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 self-start sm:self-auto cursor-not-allowed"
+            <a
+                href="{{ route('admin.proyek.create') }}"
+                class="inline-flex items-center justify-center gap-2 min-h-touch-min px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 self-start sm:self-auto"
             >
                 <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
                 <span class="font-label text-label-lg">Tambah Proyek</span>
-            </button>
+            </a>
         </div>
 
         <section aria-label="Statistik ringkas" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
@@ -51,19 +48,37 @@
                     <tbody class="divide-y divide-outline-subtle">
                         @forelse ($latestProjects as $project)
                             <tr class="hover:bg-surface transition-colors">
-                                <td class="py-3.5 px-4 font-title text-title-md text-on-surface">{{ $project['title'] }}</td>
-                                <td class="py-3.5 px-4 font-body text-body-md text-on-surface-muted">{{ $project['student_name'] }}</td>
+                                <td class="py-3.5 px-4 font-title text-title-md text-on-surface">{{ $project->title }}</td>
+                                <td class="py-3.5 px-4 font-body text-body-md text-on-surface-muted">{{ $project->student_name }}</td>
                                 <td class="py-3.5 px-4">
-                                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">{{ $project['tag'] }}</span>
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">{{ $project->tags->first()?->name ?? '-' }}</span>
                                 </td>
                                 <td class="py-3.5 px-4">
-                                    <span class="inline-flex items-center px-3 py-1 rounded-full font-label text-label-sm {{ $project['status'] === 'published' ? 'bg-primary-container text-on-primary-container' : 'bg-accent text-on-accent' }}">{{ $project['status_label'] }}</span>
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full font-label text-label-sm {{ $project->status === 'published' ? 'bg-primary-container text-on-primary-container' : 'bg-accent text-on-accent' }}">{{ $project->status === 'published' ? 'Terbit' : 'Draft' }}</span>
                                 </td>
                                 <td class="py-3.5 px-4">
-                                    {{-- Aksi Ubah/Hapus belum berfungsi sampai CRUD dibuat di tahap backend. --}}
                                     <div class="flex items-center justify-end gap-2">
-                                        <button type="button" aria-disabled="true" title="Belum tersedia" class="inline-flex items-center justify-center min-h-touch-min px-3 py-2 rounded text-primary/60 font-label text-label-md cursor-not-allowed">Ubah</button>
-                                        <button type="button" aria-disabled="true" title="Belum tersedia" class="inline-flex items-center justify-center min-h-touch-min px-3 py-2 rounded text-error/60 font-label text-label-md cursor-not-allowed">Hapus</button>
+                                        <a
+                                            href="{{ route('admin.proyek.edit', $project) }}"
+                                            class="inline-flex items-center justify-center min-h-touch-min px-3 py-2 rounded text-primary hover:bg-primary-container font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                        >
+                                            Ubah
+                                        </a>
+                                        <form
+                                            method="POST"
+                                            action="{{ route('admin.proyek.destroy', $project) }}"
+                                            class="inline"
+                                            onsubmit="return confirm('Yakin ingin menghapus proyek ini? Tindakan ini tidak dapat dibatalkan.');"
+                                        >
+                                            @csrf
+                                            @method('DELETE')
+                                            <button
+                                                type="submit"
+                                                class="inline-flex items-center justify-center min-h-touch-min px-3 py-2 rounded text-error hover:bg-error/10 font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error"
+                                            >
+                                                Hapus
+                                            </button>
+                                        </form>
                                     </div>
                                 </td>
                             </tr>

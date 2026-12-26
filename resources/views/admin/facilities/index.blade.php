@@ -47,7 +47,7 @@
                                 <td class="py-3.5 px-4">
                                     @if ($facility->image_path)
                                         <img
-                                            src="{{ \Illuminate\Support\Facades\Storage::disk(config('filesystems.default'))->url($facility->image_path) }}"
+                                            src="{{ \App\Support\ImageUrl::for($facility->image_path) }}"
                                             alt="Gambar fasilitas {{ $facility->name }}"
                                             class="w-20 h-14 object-cover rounded border border-outline-subtle bg-surface-subtle"
                                         >

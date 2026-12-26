@@ -1,11 +1,11 @@
 @extends('layouts.public')
 
-@section('title', $announcement['title'] . ' — Institut Informatika')
+@section('title', $announcement->title . ' — Institut Informatika')
 
 @section('content')
     @php
         $paragraphs = array_values(array_filter(
-            preg_split('/\r\n|\r|\n/', trim($announcement['content'])),
+            preg_split('/\r\n|\r|\n/', trim($announcement->content)),
             fn (string $paragraph) => trim($paragraph) !== ''
         ));
     @endphp
@@ -21,14 +21,11 @@
                 </div>
 
                 <header class="flex flex-col gap-3">
-                    @if (! empty($announcement['is_important']))
-                        <span class="inline-flex items-center self-start px-3 py-1 rounded-full bg-accent text-on-accent font-label text-label-sm">Penting</span>
-                    @endif
                     <h1 class="font-headline text-display-lg-mobile md:text-headline-lg text-on-surface text-balance">
-                        {{ $announcement['title'] }}
+                        {{ $announcement->title }}
                     </h1>
                     <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-label text-label-md text-on-surface-muted tabular-nums">
-                        <span>{{ $announcement['display_date'] }}</span>
+                        <span>{{ $announcement->published_at?->locale('id')->translatedFormat('j F Y') ?? '-' }}</span>
                     </div>
                 </header>
 

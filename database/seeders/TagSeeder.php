@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use App\Data\ProjectData;
 use App\Models\Tag;
+use Database\Seeders\Data\ProjectData;
 use Illuminate\Database\Seeder;
 
 class TagSeeder extends Seeder

@@ -14,17 +14,13 @@
 
             <section aria-label="Daftar berita kampus" class="flex flex-col gap-5">
                 @foreach ($news as $newsItem)
-                    @php
-                        $newsTitle = $newsItem['list_title'] ?? $newsItem['title'];
-                    @endphp
-
                     <x-cards.article-list-card
-                        :href="route('berita.show', $newsItem['slug'])"
-                        :title="$newsTitle"
-                        :date="$newsItem['display_date']"
-                        :summary="$newsItem['list_excerpt'] ?? $newsItem['excerpt']"
-                        :image-path="$newsItem['image_path']"
-                        :image-alt="$newsItem['image_alt'] ?? $newsTitle"
+                        :href="route('berita.show', $newsItem->slug)"
+                        :title="$newsItem->title"
+                        :date="$newsItem->published_at?->locale('id')->translatedFormat('j F Y') ?? '-'"
+                        :summary="$newsItem->excerpt"
+                        :image-path="$newsItem->image_path"
+                        :image-alt="$newsItem->title"
                     />
                 @endforeach
             </section>
