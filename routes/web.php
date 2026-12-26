@@ -2,9 +2,13 @@
 
 use App\Http\Controllers\Admin\AnnouncementController as AdminAnnouncementController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\FacilityController as AdminFacilityController;
 use App\Http\Controllers\Admin\NewsController as AdminNewsController;
 use App\Http\Controllers\Admin\ProjectController as AdminProjectController;
+use App\Http\Controllers\Admin\SiteProfileController as AdminSiteProfileController;
+use App\Http\Controllers\Admin\StudyProgramController as AdminStudyProgramController;
 use App\Http\Controllers\Admin\TagController as AdminTagController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
@@ -54,24 +58,19 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
         ->parameters(['tag' => 'tag']);
 
     Route::middleware('role:admin')->group(function () {
-        Route::view('/pengguna', 'admin.placeholder', [
-            'title' => 'Pengguna',
-            'description' => 'Kelola akun admin dan editor.',
-        ])->name('pengguna.index');
+        Route::resource('pengguna', AdminUserController::class)
+            ->except(['show'])
+            ->parameters(['pengguna' => 'user']);
 
-        Route::view('/program-studi', 'admin.placeholder', [
-            'title' => 'Program Studi',
-            'description' => 'Kelola data program studi institut.',
-        ])->name('program-studi.index');
+        Route::resource('program-studi', AdminStudyProgramController::class)
+            ->except(['show'])
+            ->parameters(['program-studi' => 'studyProgram']);
 
-        Route::view('/fasilitas', 'admin.placeholder', [
-            'title' => 'Fasilitas',
-            'description' => 'Kelola data fasilitas kampus.',
-        ])->name('fasilitas.index');
+        Route::resource('fasilitas', AdminFacilityController::class)
+            ->except(['show'])
+            ->parameters(['fasilitas' => 'facility']);
 
-        Route::view('/profil', 'admin.placeholder', [
-            'title' => 'Profil Institut',
-            'description' => 'Ubah hero, sambutan, visi, dan misi institut.',
-        ])->name('profil.edit');
+        Route::get('/profil', [AdminSiteProfileController::class, 'edit'])->name('profil.edit');
+        Route::put('/profil', [AdminSiteProfileController::class, 'update'])->name('profil.update');
     });
 });

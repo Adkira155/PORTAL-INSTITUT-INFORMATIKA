@@ -61,10 +61,10 @@
                     ['label' => 'Pengumuman', 'icon' => 'campaign', 'route' => 'admin.pengumuman.index', 'pattern' => 'admin.pengumuman.*', 'admin_only' => false],
                     ['label' => 'Portofolio Proyek', 'icon' => 'folder_special', 'route' => 'admin.proyek.index', 'pattern' => 'admin.proyek.*', 'admin_only' => false],
                     ['label' => 'Tag', 'icon' => 'sell', 'route' => 'admin.tag.index', 'pattern' => 'admin.tag.*', 'admin_only' => false],
-                    ['label' => 'Program Studi', 'icon' => 'school', 'route' => 'admin.program-studi.index', 'admin_only' => true],
-                    ['label' => 'Fasilitas', 'icon' => 'apartment', 'route' => 'admin.fasilitas.index', 'admin_only' => true],
-                    ['label' => 'Profil Institut', 'icon' => 'account_balance', 'route' => 'admin.profil.edit', 'admin_only' => true],
-                    ['label' => 'Pengguna', 'icon' => 'group', 'route' => 'admin.pengguna.index', 'admin_only' => true],
+                    ['label' => 'Program Studi', 'icon' => 'school', 'route' => 'admin.program-studi.index', 'pattern' => 'admin.program-studi.*', 'admin_only' => true],
+                    ['label' => 'Fasilitas', 'icon' => 'apartment', 'route' => 'admin.fasilitas.index', 'pattern' => 'admin.fasilitas.*', 'admin_only' => true],
+                    ['label' => 'Profil Institut', 'icon' => 'account_balance', 'route' => 'admin.profil.edit', 'pattern' => 'admin.profil.*', 'admin_only' => true],
+                    ['label' => 'Pengguna', 'icon' => 'group', 'route' => 'admin.pengguna.index', 'pattern' => 'admin.pengguna.*', 'admin_only' => true],
                 ];
             @endphp
 
