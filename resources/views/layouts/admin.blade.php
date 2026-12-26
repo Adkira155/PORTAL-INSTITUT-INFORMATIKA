@@ -51,22 +51,26 @@
             </div>
 
             @php
-                // Menu yang halamannya belum tersedia sengaja bukan tautan agar tidak mengarah ke route palsu.
+                $currentUser = auth()->user();
+                $isAdmin = $currentUser?->role === 'admin';
+
+                // Menu khusus admin disembunyikan untuk editor; pembatasan tetap di server lewat middleware role.
                 $adminMenu = [
-                    ['label' => 'Dashboard', 'icon' => 'dashboard', 'route' => 'admin.dashboard'],
-                    ['label' => 'Berita', 'icon' => 'article', 'route' => null],
-                    ['label' => 'Pengumuman', 'icon' => 'campaign', 'route' => null],
-                    ['label' => 'Portofolio Proyek', 'icon' => 'folder_special', 'route' => null],
-                    ['label' => 'Tag', 'icon' => 'sell', 'route' => null],
-                    ['label' => 'Program Studi', 'icon' => 'school', 'route' => null],
-                    ['label' => 'Fasilitas', 'icon' => 'apartment', 'route' => null],
-                    ['label' => 'Profil Institut', 'icon' => 'account_balance', 'route' => null],
-                    ['label' => 'Pengguna', 'icon' => 'group', 'route' => null],
+                    ['label' => 'Dashboard', 'icon' => 'dashboard', 'route' => 'admin.dashboard', 'admin_only' => false],
+                    ['label' => 'Berita', 'icon' => 'article', 'route' => null, 'admin_only' => false],
+                    ['label' => 'Pengumuman', 'icon' => 'campaign', 'route' => null, 'admin_only' => false],
+                    ['label' => 'Portofolio Proyek', 'icon' => 'folder_special', 'route' => null, 'admin_only' => false],
+                    ['label' => 'Tag', 'icon' => 'sell', 'route' => null, 'admin_only' => false],
+                    ['label' => 'Program Studi', 'icon' => 'school', 'route' => 'admin.program-studi.index', 'admin_only' => true],
+                    ['label' => 'Fasilitas', 'icon' => 'apartment', 'route' => 'admin.fasilitas.index', 'admin_only' => true],
+                    ['label' => 'Profil Institut', 'icon' => 'account_balance', 'route' => 'admin.profil.edit', 'admin_only' => true],
+                    ['label' => 'Pengguna', 'icon' => 'group', 'route' => 'admin.pengguna.index', 'admin_only' => true],
                 ];
             @endphp
 
             <nav class="flex-1 overflow-y-auto p-3 flex flex-col gap-1">
                 @foreach ($adminMenu as $item)
+                    @continue($item['admin_only'] && ! $isAdmin)
                     @if ($item['route'])
                         @php($active = request()->routeIs($item['route']))
                         <a
@@ -91,15 +95,16 @@
             </nav>
 
             <div class="p-3 border-t border-outline-subtle">
-                {{-- Tombol keluar belum berfungsi: logout dikerjakan di tahap backend. --}}
-                <span
-                    aria-disabled="true"
-                    title="Belum tersedia"
-                    class="inline-flex items-center gap-3 w-full min-h-touch-min px-3.5 py-2.5 rounded text-error/60 font-label text-label-lg cursor-not-allowed"
-                >
-                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
-                    <span>Keluar</span>
-                </span>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button
+                        type="submit"
+                        class="inline-flex items-center gap-3 w-full min-h-touch-min px-3.5 py-2.5 rounded text-error hover:bg-error/10 font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error"
+                    >
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+                        <span>Keluar</span>
+                    </button>
+                </form>
             </div>
         </aside>
 
@@ -121,7 +126,11 @@
                     </div>
 
                     <div class="flex items-center gap-2 shrink-0">
-                        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary-container text-on-primary-container font-label text-label-md" aria-label="Admin Kampus">AD</span>
+                        <span class="hidden sm:flex flex-col items-end leading-tight">
+                            <span class="font-label text-label-md text-on-surface">{{ $currentUser?->name }}</span>
+                            <span class="font-body text-body-sm text-on-surface-muted">{{ $isAdmin ? 'Admin' : 'Editor' }}</span>
+                        </span>
+                        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary-container text-on-primary-container font-label text-label-md" aria-hidden="true">{{ strtoupper(mb_substr($currentUser?->name ?? 'AD', 0, 2)) }}</span>
                     </div>
                 </div>
             </header>

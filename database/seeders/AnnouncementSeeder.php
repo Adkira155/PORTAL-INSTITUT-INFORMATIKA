@@ -1,0 +1,30 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Data\AnnouncementData;
+use App\Models\Announcement;
+use App\Models\User;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Carbon;
+
+class AnnouncementSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $author = User::query()->where('role', 'admin')->orderBy('id')->firstOrFail();
+
+        foreach (AnnouncementData::all() as $item) {
+            Announcement::query()->updateOrCreate(
+                ['slug' => $item['slug']],
+                [
+                    'user_id' => $author->id,
+                    'title' => $item['title'],
+                    'content' => $item['content'],
+                    'status' => $item['status'],
+                    'published_at' => Carbon::parse($item['published_at']),
+                ]
+            );
+        }
+    }
+}

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\AnnouncementController;
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\NewsController;
 use App\Http\Controllers\ProjectController;
@@ -18,11 +19,39 @@ Route::get('/berita/{slug}', [NewsController::class, 'show'])->name('berita.show
 Route::get('/pengumuman', [AnnouncementController::class, 'index'])->name('pengumuman.index');
 Route::get('/pengumuman/{slug}', [AnnouncementController::class, 'show'])->name('pengumuman.show');
 
-// Tampilan login saja: belum ada autentikasi (dikerjakan di tahap backend).
-Route::view('/login', 'auth.login')->name('login');
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'create'])->name('login');
+    Route::post('/login', [AuthController::class, 'store'])
+        ->middleware('throttle:login')
+        ->name('login.submit');
+});
 
-// PERINGATAN: route admin di bawah ini BELUM dilindungi autentikasi maupun middleware peran.
-// Lindungi dengan middleware auth dan role pada tahap backend.
-Route::prefix('admin')->name('admin.')->group(function () {
+Route::post('/logout', [AuthController::class, 'destroy'])
+    ->middleware('auth')
+    ->name('logout');
+
+Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+
+    Route::middleware('role:admin')->group(function () {
+        Route::view('/pengguna', 'admin.placeholder', [
+            'title' => 'Pengguna',
+            'description' => 'Kelola akun admin dan editor.',
+        ])->name('pengguna.index');
+
+        Route::view('/program-studi', 'admin.placeholder', [
+            'title' => 'Program Studi',
+            'description' => 'Kelola data program studi institut.',
+        ])->name('program-studi.index');
+
+        Route::view('/fasilitas', 'admin.placeholder', [
+            'title' => 'Fasilitas',
+            'description' => 'Kelola data fasilitas kampus.',
+        ])->name('fasilitas.index');
+
+        Route::view('/profil', 'admin.placeholder', [
+            'title' => 'Profil Institut',
+            'description' => 'Ubah hero, sambutan, visi, dan misi institut.',
+        ])->name('profil.edit');
+    });
 });

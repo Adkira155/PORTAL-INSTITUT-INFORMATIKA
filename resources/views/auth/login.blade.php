@@ -27,19 +27,32 @@
                 <p class="font-body text-body-sm text-on-surface-muted">Gunakan akun resmi Institut Informatika untuk mengakses panel pengelolaan.</p>
             </div>
 
-            {{-- Aksi dan proses login belum ada: autentikasi dikerjakan di tahap backend. --}}
-            <form class="flex flex-col gap-4" novalidate>
+            @if (session('status'))
+                <p role="status" class="rounded border border-primary/30 bg-primary-container px-3.5 py-2.5 font-body text-body-sm text-on-primary-container">
+                    {{ session('status') }}
+                </p>
+            @endif
+
+            <form method="POST" action="{{ route('login.submit') }}" class="flex flex-col gap-4" novalidate>
+                @csrf
                 <div class="flex flex-col gap-1.5">
                     <label for="email" class="font-label text-label-md text-on-surface">Email</label>
                     <input
                         id="email"
                         name="email"
                         type="email"
+                        autocomplete="email"
                         value="{{ old('email') }}"
                         placeholder="nama@institutinformatika.ac.id"
-                        @error('email') aria-invalid="true" aria-describedby="login-error" @enderror
-                        class="w-full min-h-touch-min px-3.5 py-2.5 rounded border bg-surface-card text-on-surface font-body text-body-md focus:outline-none focus:ring-2 {{ $errors->has('email') || $errors->has('password') ? 'border-error focus:border-error focus:ring-error/20' : 'border-outline focus:border-primary focus:ring-primary/20' }}"
+                        @error('email') aria-invalid="true" aria-describedby="email-error" @enderror
+                        class="w-full min-h-touch-min px-3.5 py-2.5 rounded border bg-surface-card text-on-surface font-body text-body-md focus:outline-none focus:ring-2 {{ $errors->has('email') ? 'border-error focus:border-error focus:ring-error/20' : 'border-outline focus:border-primary focus:ring-primary/20' }}"
                     >
+                    @error('email')
+                        <p id="email-error" role="alert" class="inline-flex items-start gap-1.5 pt-1 font-body text-body-sm text-error">
+                            <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+                            <span>{{ $message }}</span>
+                        </p>
+                    @enderror
                 </div>
 
                 <div class="flex flex-col gap-1.5">
@@ -48,16 +61,17 @@
                         id="password"
                         name="password"
                         type="password"
+                        autocomplete="current-password"
                         placeholder="Masukkan kata sandi"
-                        @error('password') aria-invalid="true" aria-describedby="login-error" @enderror
-                        class="w-full min-h-touch-min px-3.5 py-2.5 rounded border bg-surface-card text-on-surface font-body text-body-md focus:outline-none focus:ring-2 {{ $errors->has('email') || $errors->has('password') ? 'border-error focus:border-error focus:ring-error/20' : 'border-outline focus:border-primary focus:ring-primary/20' }}"
+                        @error('password') aria-invalid="true" aria-describedby="password-error" @enderror
+                        class="w-full min-h-touch-min px-3.5 py-2.5 rounded border bg-surface-card text-on-surface font-body text-body-md focus:outline-none focus:ring-2 {{ $errors->has('password') ? 'border-error focus:border-error focus:ring-error/20' : 'border-outline focus:border-primary focus:ring-primary/20' }}"
                     >
-                    @if ($errors->any())
-                        <p id="login-error" role="alert" class="inline-flex items-start gap-1.5 pt-1 font-body text-body-sm text-error">
+                    @error('password')
+                        <p id="password-error" role="alert" class="inline-flex items-start gap-1.5 pt-1 font-body text-body-sm text-error">
                             <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">error</span>
-                            <span>Email atau kata sandi yang Anda masukkan tidak sesuai.</span>
+                            <span>{{ $message }}</span>
                         </p>
-                    @endif
+                    @enderror
                 </div>
 
                 <button type="submit" class="w-full inline-flex items-center justify-center min-h-touch-min px-5 py-2.5 mt-1 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
