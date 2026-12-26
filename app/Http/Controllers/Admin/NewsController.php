@@ -39,7 +39,7 @@ class NewsController extends Controller
         $data['published_at'] = $data['status'] === 'published' ? now() : null;
 
         if ($request->hasFile('image')) {
-            $data['image_path'] = $request->file('image')->store('news', config('filesystems.default'));
+            $data['image_path'] = $request->file('image')->store('news');
         }
 
         News::query()->create($data);
@@ -68,13 +68,13 @@ class NewsController extends Controller
         $oldImagePath = $news->image_path;
 
         if ($request->hasFile('image')) {
-            $data['image_path'] = $request->file('image')->store('news', config('filesystems.default'));
+            $data['image_path'] = $request->file('image')->store('news');
         }
 
         $news->update($data);
 
         if ($request->hasFile('image') && $oldImagePath) {
-            Storage::disk(config('filesystems.default'))->delete($oldImagePath);
+            Storage::delete($oldImagePath);
         }
 
         return redirect()
@@ -89,7 +89,7 @@ class NewsController extends Controller
         $news->delete();
 
         if ($imagePath) {
-            Storage::disk(config('filesystems.default'))->delete($imagePath);
+            Storage::delete($imagePath);
         }
 
         return redirect()

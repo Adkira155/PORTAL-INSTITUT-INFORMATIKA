@@ -33,7 +33,7 @@ class FacilityController extends Controller
         unset($data['image']);
 
         if ($request->hasFile('image')) {
-            $data['image_path'] = $request->file('image')->store('facilities', config('filesystems.default'));
+            $data['image_path'] = $request->file('image')->store('facilities');
         }
 
         Facility::query()->create($data);
@@ -59,13 +59,13 @@ class FacilityController extends Controller
         $hasNewImage = $request->hasFile('image');
 
         if ($hasNewImage) {
-            $data['image_path'] = $request->file('image')->store('facilities', config('filesystems.default'));
+            $data['image_path'] = $request->file('image')->store('facilities');
         }
 
         $facility->update($data);
 
         if ($hasNewImage && $oldImagePath) {
-            Storage::disk(config('filesystems.default'))->delete($oldImagePath);
+            Storage::delete($oldImagePath);
         }
 
         return redirect()
@@ -80,7 +80,7 @@ class FacilityController extends Controller
         $facility->delete();
 
         if ($imagePath) {
-            Storage::disk(config('filesystems.default'))->delete($imagePath);
+            Storage::delete($imagePath);
         }
 
         return redirect()

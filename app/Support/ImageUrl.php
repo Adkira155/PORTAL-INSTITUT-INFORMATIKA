@@ -21,6 +21,6 @@ class ImageUrl
             return asset(ltrim($path, '/'));
         }
 
-        return Storage::disk(config('filesystems.default'))->url($path);
+        return Storage::url($path);
     }
 }

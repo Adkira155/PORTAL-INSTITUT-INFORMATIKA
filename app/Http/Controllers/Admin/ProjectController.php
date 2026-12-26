@@ -42,7 +42,7 @@ class ProjectController extends Controller
 
         $data['year'] = (int) $data['year'];
 
-        $imagePath = $request->file('image')->store('projects', config('filesystems.default'));
+        $imagePath = $request->file('image')->store('projects');
 
         try {
             DB::transaction(function () use ($request, $data, $tagIds, $imagePath): void {
@@ -55,7 +55,7 @@ class ProjectController extends Controller
                 $project->tags()->sync($tagIds);
             });
         } catch (Throwable $exception) {
-            Storage::disk(config('filesystems.default'))->delete($imagePath);
+            Storage::delete($imagePath);
 
             throw $exception;
         }
@@ -90,7 +90,7 @@ class ProjectController extends Controller
         $hasNewImage = $request->hasFile('image');
 
         if ($hasNewImage) {
-            $data['image_path'] = $request->file('image')->store('projects', config('filesystems.default'));
+            $data['image_path'] = $request->file('image')->store('projects');
         }
 
         DB::transaction(function () use ($project, $data, $tagIds): void {
@@ -99,7 +99,7 @@ class ProjectController extends Controller
         });
 
         if ($hasNewImage && $oldImagePath) {
-            Storage::disk(config('filesystems.default'))->delete($oldImagePath);
+            Storage::delete($oldImagePath);
         }
 
         return redirect()
@@ -117,7 +117,7 @@ class ProjectController extends Controller
         });
 
         if ($imagePath) {
-            Storage::disk(config('filesystems.default'))->delete($imagePath);
+            Storage::delete($imagePath);
         }
 
         return redirect()

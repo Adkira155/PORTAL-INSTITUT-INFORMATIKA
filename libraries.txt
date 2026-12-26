@@ -9,6 +9,8 @@ Versi di bawah mengikuti batas versi pada composer.json dan package.json.
   Framework utama: routing, controller, Eloquent, validasi, Blade, dan middleware.
 - laravel/tinker ^3.0
   Konsol interaktif untuk mencoba kode Laravel dari terminal.
+- league/flysystem-aws-s3-v3 ^3.25
+  Driver S3 untuk menyimpan gambar unggahan di Supabase Storage saat online.
 
 [Backend - Development]
 - fakerphp/faker ^1.23
