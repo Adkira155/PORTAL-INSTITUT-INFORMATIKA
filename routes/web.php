@@ -3,6 +3,8 @@
 use App\Http\Controllers\Admin\AnnouncementController as AdminAnnouncementController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\NewsController as AdminNewsController;
+use App\Http\Controllers\Admin\ProjectController as AdminProjectController;
+use App\Http\Controllers\Admin\TagController as AdminTagController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
@@ -42,6 +44,14 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::resource('pengumuman', AdminAnnouncementController::class)
         ->except(['show'])
         ->parameters(['pengumuman' => 'announcement']);
+
+    Route::resource('proyek', AdminProjectController::class)
+        ->except(['show'])
+        ->parameters(['proyek' => 'project']);
+
+    Route::resource('tag', AdminTagController::class)
+        ->except(['show'])
+        ->parameters(['tag' => 'tag']);
 
     Route::middleware('role:admin')->group(function () {
         Route::view('/pengguna', 'admin.placeholder', [
