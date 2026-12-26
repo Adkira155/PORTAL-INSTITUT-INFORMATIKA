@@ -8,7 +8,8 @@ UAS Praktik Web, Semester III Teknik Informatika. Dosen: Arifin Noor Asyikin.
 |---|---|---|
 | Trista | C030325054 | 14 |
 
-**Demo online:** _isi URL Vercel setelah deploy_
+**Demo online: https://institut-informatika-14.vercel.app/
+
 
 ## Fitur
 
