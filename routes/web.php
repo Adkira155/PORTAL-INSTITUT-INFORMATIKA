@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\Admin\AnnouncementController as AdminAnnouncementController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\NewsController as AdminNewsController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
@@ -32,6 +34,14 @@ Route::post('/logout', [AuthController::class, 'destroy'])
 
 Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+
+    Route::resource('berita', AdminNewsController::class)
+        ->except(['show'])
+        ->parameters(['berita' => 'news']);
+
+    Route::resource('pengumuman', AdminAnnouncementController::class)
+        ->except(['show'])
+        ->parameters(['pengumuman' => 'announcement']);
 
     Route::middleware('role:admin')->group(function () {
         Route::view('/pengguna', 'admin.placeholder', [

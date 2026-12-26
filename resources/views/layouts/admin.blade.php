@@ -57,8 +57,8 @@
                 // Menu khusus admin disembunyikan untuk editor; pembatasan tetap di server lewat middleware role.
                 $adminMenu = [
                     ['label' => 'Dashboard', 'icon' => 'dashboard', 'route' => 'admin.dashboard', 'admin_only' => false],
-                    ['label' => 'Berita', 'icon' => 'article', 'route' => null, 'admin_only' => false],
-                    ['label' => 'Pengumuman', 'icon' => 'campaign', 'route' => null, 'admin_only' => false],
+                    ['label' => 'Berita', 'icon' => 'article', 'route' => 'admin.berita.index', 'pattern' => 'admin.berita.*', 'admin_only' => false],
+                    ['label' => 'Pengumuman', 'icon' => 'campaign', 'route' => 'admin.pengumuman.index', 'pattern' => 'admin.pengumuman.*', 'admin_only' => false],
                     ['label' => 'Portofolio Proyek', 'icon' => 'folder_special', 'route' => null, 'admin_only' => false],
                     ['label' => 'Tag', 'icon' => 'sell', 'route' => null, 'admin_only' => false],
                     ['label' => 'Program Studi', 'icon' => 'school', 'route' => 'admin.program-studi.index', 'admin_only' => true],
@@ -72,7 +72,7 @@
                 @foreach ($adminMenu as $item)
                     @continue($item['admin_only'] && ! $isAdmin)
                     @if ($item['route'])
-                        @php($active = request()->routeIs($item['route']))
+                        @php($active = request()->routeIs($item['pattern'] ?? $item['route']))
                         <a
                             href="{{ route($item['route']) }}"
                             @if ($active) aria-current="page" @endif
